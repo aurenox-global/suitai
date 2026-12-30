@@ -1,7 +1,7 @@
 {
-  "versionCode": 352,
-  "versionName": "2.10.62",
-  "apkUrl": "https://github.com/aurenox-global/suitai/releases/download/android-v2.10.62/SuitAiPro-2.10.62-release.apk",
+  "versionCode": 353,
+  "versionName": "2.10.63",
+  "apkUrl": "https://github.com/aurenox-global/suitai/releases/download/android-v2.10.63/SuitAiPro-2.10.63-release.apk",
   "pageUrl": "https://aurenox-global.github.io/suitai/",
-  "notes": "El archivo se crea y se adjunta al chat sin mostrar el bloque tool crudo: ahora se reconoce el formato 'nombre\\n{json}' (files.create\\n{...}) que antes quedaba visible en el chat."
+  "notes": "Version universal: incluye librerias nativas arm64-v8a + armeabi-v7a (32-bit) en el mismo APK (~207 MB). En 32-bit los modelos grandes (>2 GB) no cargan; el resto igual."
 }
