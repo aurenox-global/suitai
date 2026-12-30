@@ -1,7 +1,7 @@
 {
-  "versionCode": 348,
-  "versionName": "2.10.58",
-  "apkUrl": "https://github.com/aurenox-global/suitai/releases/download/android-v2.10.58/SuitAiPro-2.10.58-release.apk",
+  "versionCode": 349,
+  "versionName": "2.10.59",
+  "apkUrl": "https://github.com/aurenox-global/suitai/releases/download/android-v2.10.59/SuitAiPro-2.10.59-release.apk",
   "pageUrl": "https://aurenox-global.github.io/suitai/",
-  "notes": "La app ahora descarga la actualizacion dentro de la app (barra de progreso) desde GitHub y la instala sin salir. Pulsa Descargar y luego Instalar."
+  "notes": "web.search usa DuckDuckGo como motor principal (Google daba resultados vacios): los snippets traen el dato real (precio, noticias) y el modelo responde con la cifra."
 }
