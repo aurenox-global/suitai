@@ -173,7 +173,7 @@ h2 em{font-style:normal;color:var(--acc);white-space:nowrap}
 [data-theme="light"] .tile .chips span{color:#0E7F73}
 
 /* ---------- SHOWCASE ---------- */
-.shots{display:grid;grid-template-columns:1.25fr .75fr .75fr;grid-template-rows:auto auto;gap:14px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:14px}
 .shot{position:relative;border:1px solid var(--stroke);border-radius:16px;overflow:hidden;background:#081211;min-height:200px}
 [data-theme="light"] .shot{background:#E7EFEE}
 .shot.big{grid-row:span 2}
@@ -523,25 +523,29 @@ footer{border-top:1px solid var(--stroke2);padding:34px 0;background:rgba(3,16,1
       <h2><span data-i18n="sc_title_a">Diseñado para la productividad,</span><br><em data-i18n="sc_title_b">construido para la privacidad.</em></h2>
     </div>
     <div class="shots">
-      <div class="shot big">
-        <img src="img/editor_de_codigo.png" alt="Editor de código de SuitAI" loading="lazy">
-        <div class="over"><b data-i18n="chip_code">Asistente de Código</b><span>terminal</span></div>
+      <div class="shot">
+        <img src="img/workspace_editor.jpg" alt="Editor y workspace de SuitAI" loading="lazy">
+        <div class="over"><b data-i18n="chip_code">Asistente de Código</b><span>editor · preview</span></div>
       </div>
       <div class="shot">
-        <img src="img/chat_con_pdf.png" alt="Análisis de PDFs" loading="lazy">
-        <div class="over"><b data-i18n="chip_docs">Análisis de Documentos</b><span>RAG · PDF</span></div>
+        <img src="img/servidor_api.jpg" alt="Servidor API local de SuitAI" loading="lazy">
+        <div class="over"><b data-i18n="sc_api">Servidor API</b><span>OpenAI-compatible</span></div>
       </div>
       <div class="shot">
-        <img src="img/generacion_imagen.png" alt="Generación de imágenes" loading="lazy">
+        <img src="img/tts_studio.jpg" alt="TTS Studio local de SuitAI" loading="lazy">
+        <div class="over"><b data-i18n="sc_tts">TTS Studio</b><span>audio · local</span></div>
+      </div>
+      <div class="shot">
+        <img src="img/imagenes.jpg" alt="Generación de imágenes local" loading="lazy">
         <div class="over"><b data-i18n="chip_gen">Generación de Imágenes</b><span>OFFLINE</span></div>
       </div>
       <div class="shot">
-        <img src="img/chat_con_grafica.png" alt="Visualización de datos" loading="lazy">
-        <div class="over"><b data-i18n="tab_data">Visualización de Datos</b><span>LOCAL</span></div>
+        <img src="img/herramientas.jpg" alt="Herramientas del agente" loading="lazy">
+        <div class="over"><b data-i18n="sc_tools">Herramientas del Agente</b><span>web · archivos</span></div>
       </div>
       <div class="shot">
-        <img src="img/chat_tutorial.png" alt="Asistente interactivo" loading="lazy">
-        <div class="over"><b data-i18n="tab_asist">Asistente Interactivo</b><span>LOCAL</span></div>
+        <img src="img/mapa_mental.jpg" alt="Mapa mental de SuitAI" loading="lazy">
+        <div class="over"><b data-i18n="sc_mind">Mapa Mental</b><span>nodos</span></div>
       </div>
     </div>
   </div>
@@ -852,6 +856,7 @@ es:{
  chip_chat:"Chat Inteligente",chip_docs:"Análisis de Documentos",chip_gen:"Generación de Imágenes",chip_code:"Asistente de Código",chip_priv:"Privacidad Total",and_panel:"Panel Principal",
  sc_label:"// 05 · Interfaz del Futuro",sc_title_a:"Diseñado para la productividad,",sc_title_b:"construido para la privacidad.",
  tab_data:"Visualización de Datos",tab_code:"Editor de Código",tab_asist:"Asistente Interactivo",
+ sc_api:"Servidor API",sc_tts:"TTS Studio",sc_tools:"Herramientas del Agente",sc_mind:"Mapa Mental",
  cap_chat:"conversaciones naturales · razonamiento visible · 0 bytes enviados",
  cap_data:"gráficos interactivos generados localmente, sin bibliotecas externas",
  cap_docs:"resúmenes ejecutivos y Q&A sobre cualquier PDF en segundos",
@@ -936,6 +941,7 @@ en:{
  chip_chat:"Smart Chat",chip_docs:"Document Analysis",chip_gen:"Image Generation",chip_code:"Code Assistant",chip_priv:"Total Privacy",and_panel:"Main Panel",
  sc_label:"// 05 · Interface of the Future",sc_title_a:"Designed for productivity,",sc_title_b:"built for privacy.",
  tab_data:"Data Visualization",tab_code:"Code Editor",tab_asist:"Interactive Assistant",
+ sc_api:"API Server",sc_tts:"TTS Studio",sc_tools:"Agent Tools",sc_mind:"Mind Map",
  cap_chat:"natural conversations · visible reasoning · 0 bytes sent",
  cap_data:"interactive charts generated locally, no external libraries",
  cap_docs:"executive summaries and Q&A on any PDF in seconds",
@@ -1020,6 +1026,7 @@ de:{
  chip_chat:"Intelligenter Chat",chip_docs:"Dokumentenanalyse",chip_gen:"Bildgenerierung",chip_code:"Code-Assistent",chip_priv:"Totale Privatsphäre",and_panel:"Hauptpanel",
  sc_label:"// 05 · Interface der Zukunft",sc_title_a:"Für Produktivität entwickelt,",sc_title_b:"gebaut für Privatsphäre.",
  tab_data:"Datenvisualisierung",tab_code:"Code-Editor",tab_asist:"Interaktiver Assistent",
+ sc_api:"API-Server",sc_tts:"TTS Studio",sc_tools:"Agenten-Tools",sc_mind:"Mind Map",
  cap_chat:"natürliche Gespräche · sichtbares Reasoning · 0 Bytes gesendet",
  cap_data:"interaktive Diagramme, lokal generiert, ohne externe Bibliotheken",
  cap_docs:"Executive Summaries und Q&A zu jeder PDF in Sekunden",
@@ -1104,6 +1111,7 @@ pl:{
  chip_chat:"Inteligentny czat",chip_docs:"Analiza dokumentów",chip_gen:"Generowanie obrazów",chip_code:"Asystent kodu",chip_priv:"Pełna prywatność",and_panel:"Panel główny",
  sc_label:"// 05 · Interfejs przyszłości",sc_title_a:"Zaprojektowany dla produktywności,",sc_title_b:"zbudowany dla prywatności.",
  tab_data:"Wizualizacja danych",tab_code:"Edytor kodu",tab_asist:"Asystent interaktywny",
+ sc_api:"Serwer API",sc_tts:"TTS Studio",sc_tools:"Narzędzia agenta",sc_mind:"Mapa myśli",
  cap_chat:"naturalne rozmowy · widoczne rozumowanie · 0 bajtów wysłanych",
  cap_data:"interaktywne wykresy generowane lokalnie, bez zewnętrznych bibliotek",
  cap_docs:"podsumowania i Q&A dla każdego PDF w sekundy",
@@ -1188,6 +1196,7 @@ fr:{
  chip_chat:"Chat intelligent",chip_docs:"Analyse de documents",chip_gen:"Génération d'images",chip_code:"Assistant de code",chip_priv:"Confidentialité totale",and_panel:"Panneau principal",
  sc_label:"// 05 · Interface du futur",sc_title_a:"Conçu pour la productivité,",sc_title_b:"construit pour la confidentialité.",
  tab_data:"Visualisation de données",tab_code:"Éditeur de code",tab_asist:"Assistant interactif",
+ sc_api:"Serveur API",sc_tts:"TTS Studio",sc_tools:"Outils de l'agent",sc_mind:"Carte mentale",
  cap_chat:"conversations naturelles · raisonnement visible · 0 octet envoyé",
  cap_data:"graphiques interactifs générés localement, sans bibliothèques externes",
  cap_docs:"résumés exécutifs et Q&R sur n'importe quel PDF en secondes",
