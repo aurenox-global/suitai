@@ -1,7 +1,7 @@
 {
-  "versionCode": 347,
-  "versionName": "2.10.57",
-  "apkUrl": "https://gofile.io/d/UgHY3OrO",
+  "versionCode": 348,
+  "versionName": "2.10.58",
+  "apkUrl": "https://github.com/aurenox-global/suitai/releases/download/android-v2.10.58/SuitAiPro-2.10.58-release.apk",
   "pageUrl": "https://aurenox-global.github.io/suitai/",
-  "notes": "web.search ahora usa tambien Bing: los resultados traen el dato real (precio, noticias) en vez de solo enlaces. Arregla que tras buscar no pudiera responder con el precio."
+  "notes": "La app ahora descarga la actualizacion dentro de la app (barra de progreso) desde GitHub y la instala sin salir. Pulsa Descargar y luego Instalar."
 }
