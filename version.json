@@ -1,7 +1,7 @@
 {
-  "versionCode": 349,
-  "versionName": "2.10.59",
-  "apkUrl": "https://github.com/aurenox-global/suitai/releases/download/android-v2.10.59/SuitAiPro-2.10.59-release.apk",
+  "versionCode": 350,
+  "versionName": "2.10.60",
+  "apkUrl": "https://github.com/aurenox-global/suitai/releases/download/android-v2.10.60/SuitAiPro-2.10.60-release.apk",
   "pageUrl": "https://aurenox-global.github.io/suitai/",
-  "notes": "web.search usa DuckDuckGo como motor principal (Google daba resultados vacios): los snippets traen el dato real (precio, noticias) y el modelo responde con la cifra."
+  "notes": "El agente ahora te envia archivos por el chat: cuando crea un archivo (files.create/write/edit) el mensaje de herramienta muestra una tarjeta con el nombre y botones Abrir y Compartir."
 }
