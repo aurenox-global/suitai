@@ -1,7 +1,7 @@
 {
-  "versionCode": 351,
-  "versionName": "2.10.61",
-  "apkUrl": "https://github.com/aurenox-global/suitai/releases/download/android-v2.10.61/SuitAiPro-2.10.61-release.apk",
+  "versionCode": 352,
+  "versionName": "2.10.62",
+  "apkUrl": "https://github.com/aurenox-global/suitai/releases/download/android-v2.10.62/SuitAiPro-2.10.62-release.apk",
   "pageUrl": "https://aurenox-global.github.io/suitai/",
-  "notes": "Arregla que los archivos creados no se enviaran al chat: tool JSON robusto (contenido con ``` ya no rompe el parseo), files.send, regla de archivos en el prompt y fallback que crea y adjunta el archivo si el modelo lo responde como bloque de codigo."
+  "notes": "El archivo se crea y se adjunta al chat sin mostrar el bloque tool crudo: ahora se reconoce el formato 'nombre\\n{json}' (files.create\\n{...}) que antes quedaba visible en el chat."
 }
