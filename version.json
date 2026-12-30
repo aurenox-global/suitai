@@ -1,7 +1,7 @@
 {
-  "versionCode": 353,
-  "versionName": "2.10.63",
-  "apkUrl": "https://github.com/aurenox-global/suitai/releases/download/android-v2.10.63/SuitAiPro-2.10.63-release.apk",
+  "versionCode": 354,
+  "versionName": "2.10.64",
+  "apkUrl": "https://github.com/aurenox-global/suitai/releases/download/android-v2.10.64/SuitAiPro-2.10.64-release.apk",
   "pageUrl": "https://aurenox-global.github.io/suitai/",
-  "notes": "Version universal: incluye librerias nativas arm64-v8a + armeabi-v7a (32-bit) en el mismo APK (~207 MB). En 32-bit los modelos grandes (>2 GB) no cargan; el resto igual."
+  "notes": "Vuelve a la build 64-bit (arm64-v8a, ~126 MB) con las novedades de archivos por el chat. Instala encima de la universal sin problemas."
 }
