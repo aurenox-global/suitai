@@ -6,457 +6,373 @@
 <title>SuitAI Pro | Inteligencia Artificial Privada, Local y Offline</title>
 <meta name="description" content="SuitAI Pro V2.3.6 — La IA que protege tu privacidad. 100% local, offline, sin suscripciones. Windows, macOS, Linux y Android.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23071009'/%3E%3Cpath d='M9 11h14M9 16h10M9 21h14' stroke='%232FE3C8' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/space-grotesk@latest/latin-500-normal.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/space-grotesk@latest/latin-700-normal.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/instrument-sans@latest/latin-400-normal.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/instrument-sans@latest/latin-500-normal.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/instrument-sans@latest/latin-600-normal.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/jetbrains-mono@latest/latin-400-normal.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/jetbrains-mono@latest/latin-600-normal.css">
 <style>
 :root{
-  --bg:#03100F; --bg2:#061817; --panel:#050D0C; --panel2:#081211;
-  --line:rgba(47,227,200,.10); --line2:rgba(47,227,200,.22);
-  --txt:#EAF7F4; --muted:#8CA9A4; --dim:#5A7772;
-  --acc:#2FE3C8; --acc-deep:#18B3A0; --acc-ink:#03201C;
-  --amber:#ffc24b; --red:#ff7a70;
-  --fd:'Space Grotesk',sans-serif; --fb:'Instrument Sans',sans-serif; --fm:'JetBrains Mono',monospace;
-  --sh:0 20px 60px rgba(0,0,0,.5);
+  --bg:#03100F; --bg2:#061817; --ink:#EAF7F4; --dim:#8CA9A4; --faint:#5A7772;
+  --acc:#2FE3C8; --acc2:#B8FFF2; --acc-ink:#03201C;
+  --stroke:rgba(255,255,255,.09); --stroke2:rgba(255,255,255,.055);
+  --glass:rgba(255,255,255,.04);
+  --mono:"JetBrains Mono","SF Mono",Menlo,monospace;
+  --sans:"Instrument Sans","Avenir Next","Helvetica Neue",Arial,sans-serif;
 }
 [data-theme="light"]{
-  --bg:#F1F7F6; --bg2:#E7F0EF; --panel:#ffffff; --panel2:#F4FAF9;
-  --line:rgba(8,70,60,.12); --line2:rgba(8,95,80,.30);
-  --txt:#0A1715; --muted:#4A615D; --dim:#7B8F8B;
-  --acc:#0E9A8A; --acc-deep:#0E9A8A; --acc-ink:#ffffff;
-  --amber:#9a6200; --red:#bb4038;
-  --sh:0 20px 50px rgba(20,40,30,.14);
+  --bg:#F1F7F6; --bg2:#E7F0EF; --ink:#0A1715; --dim:#4A615D; --faint:#7B8F8B;
+  --acc:#0E9A8A; --acc2:#0B7F72; --acc-ink:#ffffff;
+  --stroke:rgba(8,70,60,.14); --stroke2:rgba(8,70,60,.09);
+  --glass:rgba(255,255,255,.55);
 }
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:var(--fb);background:var(--bg);color:var(--txt);line-height:1.65;overflow-x:hidden;max-width:100%}
-::selection{background:var(--acc);color:var(--acc-ink)}
-::-webkit-scrollbar{width:10px}
-::-webkit-scrollbar-track{background:var(--bg2)}
-::-webkit-scrollbar-thumb{background:#163a35;border-radius:6px;border:2px solid var(--bg2)}
-[data-theme="light"] ::-webkit-scrollbar-thumb{background:#b9c9bd}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:96px}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 55% at 50% 0,rgba(0,0,0,.9),transparent 75%)}
+[data-theme="light"] body::before{background-image:linear-gradient(rgba(8,70,60,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(8,70,60,.05) 1px,transparent 1px)}
 a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto}
 button{font-family:inherit;cursor:pointer}
-section{scroll-margin-top:92px;position:relative}
-h1,h2,h3,h4,.disp{font-family:var(--fd);letter-spacing:-.02em;overflow-wrap:break-word;text-wrap:balance}
-.mono{font-family:var(--fm)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section[id]{scroll-margin-top:96px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 30px;position:relative;z-index:1}
+::selection{background:var(--acc);color:var(--acc-ink)}
 
-.noise{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
-[data-theme="light"] .noise{opacity:.06;mix-blend-mode:multiply}
-
-.ticker{background:#04120a;border-bottom:1px solid var(--line);overflow:hidden}
-.tk-track{display:flex;width:max-content;animation:mq 36s linear infinite}
-.tk-track span{font-family:var(--fm);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#2FE3C8;padding:8px 0;white-space:nowrap}
-.tk-track em{font-style:normal;color:#1f5249;padding:0 18px}
-@keyframes mq{to{transform:translateX(-50%)}}
-
-/* ================= NAV (reconstruida, desktop-first) ================= */
-.nav{position:sticky;top:0;z-index:100;background:rgba(6,9,7,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
-[data-theme="light"] .nav{background:rgba(241,245,239,.88)}
-.nav.scrolled{border-bottom-color:var(--line)}
-.nav-in{max-width:1180px;margin:0 auto;padding:0 24px;height:66px;display:flex;align-items:center;gap:14px}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:700;font-size:1.15rem;white-space:nowrap;flex-shrink:0}
-.logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(140deg,#0a2420,#03100F);border:1px solid var(--line2);display:grid;place-items:center;color:var(--acc);flex:none}
-[data-theme="light"] .logo-mark{background:linear-gradient(140deg,#E4F5F2,#CDE7E4)}
+/* ---------- NAV ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;border-bottom:1px solid var(--stroke2);background:rgba(3,16,15,.6);backdrop-filter:blur(18px)}
+[data-theme="light"] .nav{background:rgba(241,247,246,.82)}
+.nav-in{max-width:1240px;margin:0 auto;padding:14px 30px;display:flex;align-items:center;gap:22px}
+.logo{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;letter-spacing:-.02em;flex:none}
+.logo-mark{width:28px;height:28px;border-radius:9px;background:linear-gradient(145deg,#8FF7E8,#18B3A0);color:#03201C;display:grid;place-items:center;box-shadow:0 0 18px rgba(47,227,200,.35);flex:none}
+[data-theme="light"] .logo-mark{background:linear-gradient(145deg,#E4F5F2,#CDE7E4);color:var(--acc)}
 .logo b{color:var(--acc)}
-.logo .cur{display:inline-block;width:.5em;height:1em;background:var(--acc);margin-left:4px;animation:blink 1.1s steps(2) infinite;vertical-align:-2px}
-@keyframes blink{50%{opacity:0}}
-.nav-links{display:flex;align-items:center;gap:4px;flex:1;justify-content:center;min-width:0}
-.nav-links a{font-family:var(--fm);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:8px 12px;border-radius:8px;white-space:nowrap;transition:.2s;flex:none}
-.nav-links a:hover{color:var(--acc);background:rgba(47,227,200,.07)}
-.nav-ctl{display:flex;align-items:center;gap:10px;flex:none;margin-left:auto}
-.os-select{font-family:var(--fm);font-size:.7rem;background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:9px;padding:8px 10px;outline:none;cursor:pointer;max-width:180px}
-.os-select:focus{border-color:var(--acc)}
-.lang{position:relative;flex:none}
-.lang-btn{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:.9rem;color:var(--txt);display:flex;gap:7px;align-items:center}
-.lang-btn .car{font-size:.58rem;color:var(--muted)}
-.lang-menu{position:absolute;right:0;top:calc(100% + 8px);background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:6px;min-width:160px;box-shadow:var(--sh);opacity:0;transform:translateY(-6px);pointer-events:none;transition:.25s;z-index:130}
+.nav-links{display:flex;gap:24px;margin-left:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+.nav-links a:hover{color:var(--acc)}
+.nav-ctl{display:flex;align-items:center;gap:10px;flex:none}
+.nav-pill{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--acc);border:1px solid rgba(47,227,200,.25);background:rgba(47,227,200,.06);border-radius:999px;padding:7px 12px;white-space:nowrap}
+.os-select{font-family:var(--mono);font-size:9.5px;background:var(--glass);color:var(--dim);border:1px solid var(--stroke);border-radius:9px;padding:8px 9px;outline:none;cursor:pointer;max-width:170px}
+.os-select option{background:var(--bg);color:var(--ink)}
+.lang{position:relative}
+.lang-btn{background:var(--glass);border:1px solid var(--stroke);border-radius:9px;padding:7px 9px;font-size:13px;color:var(--ink);display:flex;gap:6px;align-items:center}
+.lang-btn .car{font-size:8px;color:var(--dim)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 8px);background:var(--bg2);border:1px solid var(--stroke);border-radius:12px;padding:6px;min-width:160px;box-shadow:0 20px 50px rgba(0,0,0,.5);opacity:0;transform:translateY(-6px);pointer-events:none;transition:.22s;z-index:70}
 .lang.open .lang-menu{opacity:1;transform:none;pointer-events:auto}
-.lang-menu button{display:flex;width:100%;gap:10px;align-items:center;background:none;border:0;color:var(--txt);font-size:.84rem;padding:8px 10px;border-radius:8px}
+.lang-menu button{display:flex;width:100%;gap:10px;align-items:center;background:none;border:0;color:var(--ink);font-size:12.5px;padding:8px 10px;border-radius:8px;text-align:left}
 .lang-menu button:hover{background:rgba(47,227,200,.08);color:var(--acc)}
 .lang-menu button.sel{color:var(--acc)}
-.lang-menu button.sel::after{content:"✓";margin-left:auto;font-family:var(--fm);font-size:.75rem}
-.theme-btn{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-size:.95rem;transition:transform .2s;flex:none}
+.lang-menu button.sel::after{content:"✓";margin-left:auto;font-family:var(--mono);font-size:11px}
+.theme-btn{width:34px;height:34px;border-radius:9px;border:1px solid var(--stroke);background:var(--glass);font-size:13px;color:var(--ink);transition:transform .2s}
 .theme-btn:hover{transform:rotate(18deg) scale(1.06)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:11px;font-weight:600;font-size:.9rem;padding:12px 20px;border:1px solid transparent;transition:transform .2s,box-shadow .2s,border-color .2s,color .2s;position:relative}
-.btn-acc{background:var(--acc);color:var(--acc-ink)}
-.btn-acc:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(47,227,200,.28)}
-.btn-line{border-color:var(--line2);color:var(--txt);background:transparent}
-.btn-line:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-2px)}
-.btn-ghost{color:var(--muted);padding:12px 10px}
-.btn-ghost:hover{color:var(--acc)}
-.btn-sm{padding:9px 16px;font-size:.82rem}
-.nav-cta{flex:none;white-space:nowrap}
-.burger{display:none;background:none;border:1px solid var(--line);border-radius:9px;width:38px;height:38px;color:var(--txt);flex:none;margin-left:auto}
-.mnav{display:none;flex-direction:column;padding:10px 24px 18px;border-bottom:1px solid var(--line);background:var(--bg)}
-.mnav a{padding:12px 4px;font-family:var(--fm);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-bottom:1px dashed var(--line)}
-.mnav a:last-child{border-bottom:none;color:var(--acc)}
+.burger{display:none;background:transparent;border:1px solid var(--stroke);border-radius:9px;width:34px;height:34px;color:var(--ink);font-size:14px;place-items:center}
+.mnav{display:none;flex-direction:column;padding:4px 30px 14px}
 .nav.open .mnav{display:flex}
+.mnav a{padding:12px 2px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-bottom:1px dashed var(--stroke2)}
+.mnav a:last-child{border-bottom:0}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;font-size:13.5px;font-weight:600;border:1px solid transparent;transition:all .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-acc{background:var(--acc);color:var(--acc-ink);box-shadow:0 0 30px rgba(47,227,200,.22)}
+.btn-acc:hover{background:var(--acc2)}
+.btn-ghost{background:rgba(255,255,255,.05);border-color:var(--stroke);color:var(--ink);backdrop-filter:blur(10px)}
+[data-theme="light"] .btn-ghost{background:rgba(255,255,255,.6)}
+.btn-ghost:hover{border-color:rgba(47,227,200,.35);color:var(--acc)}
+.btn-sm{padding:10px 18px;font-size:12.5px}
 
-/* tablet: sin enlaces centrales, todo lo demás visible */
-@media(max-width:1020px){
-  .nav-links{display:none}
-  .burger{display:block}
-}
-/* móvil */
-@media(max-width:640px){
-  .nav-in{height:58px;gap:8px;padding:0 16px}
-  .logo{font-size:1rem}
-  .logo-mark{width:30px;height:30px}
-}
-@media(max-width:560px){
-  .os-select{display:none}
-}
-@media(max-width:420px){
-  .nav-cta{display:none}
-  .lang-btn{padding:6px 8px}
-}
-/* ================= fin NAV ================= */
+/* ---------- HERO ---------- */
+.hero{position:relative;padding:150px 0 90px;overflow:hidden}
+.hero::before{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-380px;background:radial-gradient(circle,rgba(47,227,200,.16),transparent 62%);pointer-events:none}
+.hero::after{content:"";position:absolute;width:600px;height:600px;left:-260px;top:160px;background:radial-gradient(circle,rgba(47,227,200,.07),transparent 62%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:40px;align-items:center}
+.badge-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.badge{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;border:1px solid var(--stroke);background:var(--glass);backdrop-filter:blur(10px);padding:8px 13px;border-radius:999px;color:var(--dim)}
+.badge i{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.badge.g{color:var(--acc);border-color:rgba(47,227,200,.28);background:rgba(47,227,200,.06)}
+h1{font-size:clamp(42px,5.7vw,84px);line-height:.95;letter-spacing:-.05em;font-weight:700;margin:0 0 24px}
+h1 .g{color:var(--acc);text-shadow:0 0 50px rgba(47,227,200,.35)}
+h1 .gwrap{display:block}
+h1 .cur{display:inline-block;width:.36em;height:.72em;background:var(--acc);margin-left:.04em;box-shadow:0 0 22px rgba(47,227,200,.8);animation:blink 1.15s steps(2,start) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{font-size:17px;line-height:1.6;color:var(--dim);max-width:500px;margin:0 0 28px}
+.lead b{color:var(--ink);font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:26px}
+.os-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.os-chips span{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);border:1px solid var(--stroke2);border-radius:8px;padding:6px 9px}
+.mini-stats{display:flex;gap:30px;border-top:1px solid var(--stroke2);padding-top:22px}
+.mini-stats b{display:block;font-family:var(--mono);font-size:22px;letter-spacing:-.04em;color:var(--ink)}
+.mini-stats b.g{color:var(--acc)}
+.mini-stats>div>span{font-family:var(--mono);font-size:8.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--faint)}
 
-.hero{padding:70px 0 60px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:
- radial-gradient(700px 380px at 12% -10%,rgba(47,227,200,.10),transparent 60%),
- radial-gradient(600px 400px at 90% 20%,rgba(255,194,75,.05),transparent 60%);pointer-events:none}
-.hero::after{content:"";position:absolute;inset:0;background:
- linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
- background-size:56px 56px;-webkit-mask-image:radial-gradient(60% 60% at 60% 30%,#000 0%,transparent 80%);mask-image:radial-gradient(60% 60% at 60% 30%,#000 0%,transparent 80%);opacity:.5;pointer-events:none}
-.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:56px;align-items:center;position:relative;z-index:1}
-.badge-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
-.pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--fm);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);border:1px solid var(--line2);border-radius:99px;padding:7px 13px;background:rgba(47,227,200,.05)}
-.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pulse 2s infinite;flex:none}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,227,200,.5)}70%{box-shadow:0 0 0 9px rgba(47,227,200,0)}100%{box-shadow:0 0 0 0 rgba(47,227,200,0)}}
-.pill.amber{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 35%,transparent);background:transparent}
-.hero h1{font-size:clamp(2.4rem,5.4vw,4.3rem);line-height:1.05;font-weight:700}
-.hero h1 .l2{color:var(--acc);display:block}
-.hero p.lead{color:var(--muted);font-size:1.05rem;max-width:520px;margin:22px 0 30px}
-.hero p.lead b{color:var(--txt)}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.hero-stats{display:grid;grid-template-columns:repeat(4,auto);gap:30px;margin-top:44px;width:fit-content}
-.hero-stats b{font-family:var(--fm);font-weight:600;font-size:1.22rem;display:block}
-.hero-stats b.g{color:var(--acc)}
-.hero-stats span{font-size:.68rem;color:var(--dim);font-family:var(--fm);letter-spacing:.06em;text-transform:uppercase;line-height:1.4;display:block}
-.mani{margin-top:34px;padding:16px 20px;border-left:2px solid var(--acc);color:var(--muted);font-size:.92rem;background:rgba(47,227,200,.04);border-radius:0 12px 12px 0;max-width:560px}
+/* composition */
+.comp{position:relative;min-height:520px}
+.comp .ring{position:absolute;inset:6% 0 0 6%;border:1px solid rgba(47,227,200,.12);border-radius:36px;transform:rotate(-4deg)}
+.comp .ring::after{content:"";position:absolute;inset:26px;border:1px dashed rgba(47,227,200,.09);border-radius:26px}
+.desktop{position:absolute;right:-2%;top:2%;width:88%;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(6,24,23,.85);overflow:hidden;box-shadow:0 50px 120px -30px rgba(0,0,0,.95),0 0 0 1px rgba(47,227,200,.06);transform:rotate(1.2deg)}
+[data-theme="light"] .desktop{background:#fff;border-color:var(--stroke);box-shadow:0 40px 90px -30px rgba(10,40,35,.35)}
+.desktop .bar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--stroke2);font-family:var(--mono);font-size:9.5px;color:var(--faint)}
+.desktop .bar i{width:7px;height:7px;border-radius:50%;background:#20301f}
+[data-theme="light"] .desktop .bar i{background:#cfe0dd}
+.desktop img{display:block;width:100%}
+.phone{position:absolute;left:0;bottom:-10px;width:27%;border-radius:30px;border:6px solid #0A1A18;background:#000;overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.95),0 0 50px rgba(47,227,200,.12);transform:rotate(-3deg);z-index:2}
+[data-theme="light"] .phone{border-color:#E2ECEA}
+.phone img{display:block;width:100%}
+.phone::after{content:"";position:absolute;inset:0;border-radius:24px;border:1px solid rgba(255,255,255,.12);pointer-events:none}
+.comp-chip{position:absolute;right:2%;bottom:8%;z-index:3;display:flex;align-items:center;gap:12px;background:rgba(6,24,23,.72);border:1px solid rgba(47,227,200,.28);border-radius:14px;padding:13px 16px;backdrop-filter:blur(18px);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+[data-theme="light"] .comp-chip{background:rgba(255,255,255,.86);box-shadow:0 20px 50px rgba(10,40,35,.18)}
+.comp-chip .ic{width:34px;height:34px;border-radius:9px;background:rgba(47,227,200,.1);display:grid;place-items:center;color:var(--acc)}
+.comp-chip b{display:block;font-family:var(--mono);font-size:19px;color:var(--acc);line-height:1}
+.comp-chip small{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:5px}
+.comp-label{position:absolute;left:3%;top:6%;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.comp-label::before{content:"";display:inline-block;width:24px;height:1px;background:var(--acc);vertical-align:middle;margin-right:8px}
 
-.term-zone{position:relative}
-.orbit{position:absolute;inset:-46px -30px auto auto;width:130%;aspect-ratio:1;border:1px dashed var(--line2);border-radius:50%;animation:spin 60s linear infinite;pointer-events:none;opacity:.6}
-.orbit::before{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.term,.win{background:#051412;border:1px solid var(--line2);box-shadow:var(--sh),0 0 60px rgba(47,227,200,.07);overflow:hidden;position:relative}
-.term{border-radius:16px}
-.term::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);pointer-events:none;z-index:2}
-.term-bar,.win-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:#061815}
-.term-bar i,.win-bar i{width:11px;height:11px;border-radius:50%;flex:none}
-.term-bar i:nth-child(1),.win-bar i:nth-child(1){background:#ff5f56}
-.term-bar i:nth-child(2),.win-bar i:nth-child(2){background:#ffbd2e}
-.term-bar i:nth-child(3),.win-bar i:nth-child(3){background:#27c93f}
-.term-bar span,.win-bar span{font-family:var(--fm);font-size:.68rem;color:#5f7468;letter-spacing:.08em;margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.term-body{padding:20px;font-family:var(--fm);font-size:.8rem;line-height:2;min-height:240px;color:#B9D6D1}
-.tl{white-space:pre-wrap;word-break:break-word}
-.tl .ok{color:#2FE3C8}
-.tl.dim{color:#5f7468}
-.tl.acc{color:#2FE3C8}
-.cur{display:inline-block;color:#2FE3C8;animation:blink 1s steps(2) infinite}
-.home-preview{margin-top:18px;border-radius:16px}
-.home-preview img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.assist-card{margin-top:18px;display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:14px;padding:16px 18px;box-shadow:var(--sh);opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
-.assist-card.show{opacity:1;transform:none}
-.assist-card .bot{width:44px;height:44px;flex:none;border-radius:12px;background:rgba(47,227,200,.1);border:1px solid var(--line2);display:grid;place-items:center;color:var(--acc)}
-.assist-card b{font-family:var(--fd);font-size:.95rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.assist-card b .st{font-family:var(--fm);font-size:.62rem;color:var(--acc);letter-spacing:.1em;white-space:nowrap}
-.assist-card p{font-size:.82rem;color:var(--muted)}
+/* ---------- STRIP ---------- */
+.strip{border-top:1px solid var(--stroke2);border-bottom:1px solid var(--stroke2);background:rgba(255,255,255,.02)}
+[data-theme="light"] .strip{background:rgba(14,154,138,.04)}
+.strip .wrap{display:flex;gap:40px;flex-wrap:wrap;padding:18px 30px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.strip b{color:var(--acc);font-weight:400}
+#tkTrack{display:contents}
 
-.marquee{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:14px 0}
-.mq-track{display:flex;width:max-content;animation:mq 30s linear infinite}
-.marquee:hover .mq-track{animation-play-state:paused}
-.mq-track span{font-family:var(--fd);font-weight:700;font-size:.92rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
-.mq-track em{font-style:normal;color:var(--acc);padding:0 22px}
+/* ---------- STATS ---------- */
+.stats{padding:80px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--stroke2);border:1px solid var(--stroke2);border-radius:18px;overflow:hidden}
+.stat{background:rgba(6,11,8,.9);padding:28px 30px;position:relative}
+[data-theme="light"] .stat{background:#fff}
+.stat::before{content:"";position:absolute;inset:0;background:radial-gradient(180px circle at 0 0,rgba(47,227,200,.07),transparent 70%)}
+[data-theme="light"] .stat::before{background:radial-gradient(180px circle at 0 0,rgba(14,154,138,.09),transparent 70%)}
+.stat b{display:block;font-family:var(--mono);font-size:clamp(34px,4vw,52px);letter-spacing:-.06em;line-height:1}
+.stat b.g{color:var(--acc);text-shadow:0 0 30px rgba(47,227,200,.3)}
+.stat>span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:12px}
 
-.band{padding:74px 0}
-.band-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.band-item{background:var(--panel);padding:34px 26px;position:relative;transition:background .3s}
-.band-item:hover{background:var(--panel2)}
-.band-item b{font-family:var(--fm);font-weight:600;font-size:clamp(1.8rem,3.4vw,2.6rem);color:var(--acc);display:block;letter-spacing:-.03em}
-.band-item:nth-child(2) b{color:var(--amber)}
-.band-item:nth-child(4) b{color:var(--txt)}
-.band-item span{color:var(--muted);font-size:.85rem}
-.band-item::after{content:"";position:absolute;left:26px;bottom:18px;width:26px;height:2px;background:var(--line2)}
+/* ---------- SECTIONS ---------- */
+.sec{padding:100px 0}
+.label{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--acc);margin-bottom:18px}
+.label::before{content:"";width:22px;height:1px;background:var(--acc)}
+.label i{font-style:normal}
+h2{font-size:clamp(33px,4.4vw,62px);line-height:1;letter-spacing:-.04em;font-weight:700;margin:0 0 16px;max-width:880px}
+h2 em{font-style:normal;color:var(--acc);white-space:nowrap}
+.sub{font-size:16.5px;line-height:1.6;color:var(--dim);max-width:600px;margin:0 0 46px}
+.sub b{color:var(--ink)}
 
-.shead{margin-bottom:48px;max-width:780px}
-.slabel{font-family:var(--fm);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);display:inline-flex;align-items:center;gap:10px;margin-bottom:16px}
-.slabel::before{content:"";width:34px;height:1px;background:var(--acc);flex:none}
-.shead h2{font-size:clamp(1.85rem,3.6vw,2.9rem);font-weight:700;line-height:1.12}
-.ssub{color:var(--muted);margin-top:14px;font-size:1.02rem}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+/* ---------- TILES ---------- */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{position:relative;border:1px solid var(--stroke);border-radius:18px;padding:26px;background:linear-gradient(155deg,rgba(255,255,255,.055),rgba(255,255,255,.012));backdrop-filter:blur(14px);min-height:230px;display:flex;flex-direction:column;overflow:hidden;transition:border-color .3s,transform .3s}
+[data-theme="light"] .tile{background:linear-gradient(155deg,#fff,rgba(255,255,255,.55))}
+.tile:hover{border-color:rgba(47,227,200,.32);transform:translateY(-2px)}
+.tile::after{content:"";position:absolute;width:260px;height:260px;right:-120px;top:-120px;background:radial-gradient(circle,rgba(47,227,200,.16),transparent 65%);opacity:0;transition:.35s}
+.tile:hover::after{opacity:1}
+.tile .row{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
+.tile .idx{font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:.1em}
+.tile .ic{width:40px;height:40px;border-radius:12px;background:rgba(47,227,200,.08);border:1px solid rgba(47,227,200,.2);display:grid;place-items:center;color:var(--acc)}
+.tile h3{font-size:19px;letter-spacing:-.02em;line-height:1.15;margin:0 0 9px}
+.tile p{font-size:13.5px;line-height:1.55;color:var(--dim);margin:0}
+.tile .snip{margin-top:auto;padding-top:18px;font-family:var(--mono);font-size:10.5px;line-height:1.65;color:#86EBDD}
+[data-theme="light"] .tile .snip{color:#0E7F73}
+.tile .snip i{color:var(--faint);font-style:normal}
+.tile.wide{grid-column:span 2}
+.tile.green{background:linear-gradient(155deg,rgba(47,227,200,.16),rgba(47,227,200,.03));border-color:rgba(47,227,200,.28)}
+[data-theme="light"] .tile.green{background:linear-gradient(155deg,rgba(14,154,138,.14),rgba(255,255,255,.6))}
+.tile.green h3{color:var(--acc2)}
+.tile .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:18px}
+.tile .chips span{font-family:var(--mono);font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:#86EBDD;border:1px solid rgba(47,227,200,.2);border-radius:7px;padding:5px 8px}
+[data-theme="light"] .tile .chips span{color:#0E7F73}
+
+/* ---------- SHOWCASE ---------- */
+.shots{display:grid;grid-template-columns:1.25fr .75fr .75fr;grid-template-rows:auto auto;gap:14px}
+.shot{position:relative;border:1px solid var(--stroke);border-radius:16px;overflow:hidden;background:#081211;min-height:200px}
+[data-theme="light"] .shot{background:#E7EFEE}
+.shot.big{grid-row:span 2}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:.92;transition:transform .6s,opacity .4s}
+.shot:hover img{transform:scale(1.03);opacity:1}
+.shot .over{position:absolute;left:0;right:0;bottom:0;padding:26px 18px 14px;background:linear-gradient(transparent,rgba(3,16,15,.92));display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+[data-theme="light"] .shot .over{background:linear-gradient(transparent,rgba(241,247,246,.95))}
+.shot .over b{font-size:14px;font-weight:600}
+.shot .over span{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:right}
+
+/* ---------- COMPARISON ---------- */
+.cmp-wrap{border:1px solid var(--stroke);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.015);backdrop-filter:blur(10px)}
+[data-theme="light"] .cmp-wrap{background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{padding:17px 20px;text-align:left;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);font-weight:400;border-bottom:1px solid var(--stroke)}
+thead th.suit{color:var(--acc);background:rgba(47,227,200,.06)}
+tbody td{padding:16px 20px;border-bottom:1px solid var(--stroke2);color:var(--dim);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody td:first-child{color:var(--ink);font-weight:600;width:21%}
+tbody td.other{width:37%}
+tbody td.other::before{content:"— ";color:#48574c;font-family:var(--mono)}
+[data-theme="light"] tbody td.other::before{color:#9AB0AC}
+tbody td.suit{background:rgba(47,227,200,.05);color:#D5FAF4;border-left:1px solid rgba(47,227,200,.14)}
+[data-theme="light"] tbody td.suit{background:rgba(14,154,138,.07);color:#0A1715}
+tbody td.suit::before{content:"✓ ";color:var(--acc);font-family:var(--mono)}
+.verdict{padding:16px 20px;border-top:1px solid rgba(47,227,200,.18);font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);background:rgba(47,227,200,.04)}
+[data-theme="light"] .verdict{background:#E7F3F1}
+
+/* ---------- PRIVACY ---------- */
+.priv{position:relative;border-radius:24px;border:1px solid rgba(47,227,200,.2);background:linear-gradient(120deg,rgba(47,227,200,.09),rgba(255,255,255,.02) 45%,rgba(255,255,255,.01));padding:60px;overflow:hidden}
+[data-theme="light"] .priv{background:linear-gradient(120deg,rgba(14,154,138,.12),rgba(255,255,255,.6) 45%,rgba(255,255,255,.4))}
+.priv::before{content:"0";position:absolute;right:20px;top:-90px;font-family:var(--mono);font-size:380px;line-height:1;color:rgba(47,227,200,.06)}
+[data-theme="light"] .priv::before{color:rgba(14,154,138,.08)}
+.priv .inner{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.priv h2{max-width:600px}
+.priv p{font-size:16px;line-height:1.7;color:var(--dim);max-width:560px;margin:0 0 24px}
+.pst{display:grid;gap:10px}
+.pst div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border:1px solid var(--stroke);border-radius:12px;padding:16px 18px;background:rgba(3,16,15,.45);backdrop-filter:blur(8px)}
+[data-theme="light"] .pst div{background:#fff}
+.pst b{font-family:var(--mono);font-size:28px;color:var(--acc);letter-spacing:-.04em}
+.pst span{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);text-align:right}
+.quote{margin-top:44px;padding-top:28px;border-top:1px solid var(--stroke);display:flex;gap:18px;align-items:flex-start;position:relative;z-index:1}
+.avatar{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:rgba(47,227,200,.12);border:1px solid rgba(47,227,200,.3);color:var(--acc);display:grid;place-items:center;font-family:var(--mono);font-size:12px}
+.quote p{font-size:14.5px;color:#C7DBD7;margin:0 0 8px;font-style:italic}
+[data-theme="light"] .quote p{color:#2A423E}
+.quote .who{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+
+/* ---------- ANDROID ---------- */
+.and-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:36px}
+.and-head .sub{margin-bottom:0}
+.scroller{display:flex;gap:16px;overflow-x:auto;padding:6px 4px 26px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.scroller::-webkit-scrollbar{height:4px}
+.scroller::-webkit-scrollbar-thumb{background:rgba(47,227,200,.25);border-radius:4px}
+.ph-card{flex:0 0 200px;scroll-snap-align:start}
+.ph-card .ph{border:1px solid var(--stroke);background:#050D0C;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+[data-theme="light"] .ph-card .ph{background:#fff;box-shadow:0 30px 60px -30px rgba(10,40,35,.25)}
+.ph-card img{display:block;width:100%;aspect-ratio:1080/1500;object-fit:cover;object-position:top}
+.ph-card b{display:block;font-size:13px;font-weight:600;margin:14px 0 4px}
+.ph-card span{display:block;font-family:var(--mono);font-size:10px;line-height:1.45;color:var(--faint)}
+.and-tag{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+
+/* ---------- DOWNLOAD ---------- */
+.dl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.dl{position:relative;border:1px solid var(--stroke);border-radius:18px;padding:24px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));backdrop-filter:blur(12px);min-height:230px;display:flex;flex-direction:column;overflow:hidden}
+[data-theme="light"] .dl{background:linear-gradient(160deg,#fff,rgba(255,255,255,.5))}
+.dl.feat{border-color:rgba(47,227,200,.35);background:linear-gradient(160deg,rgba(47,227,200,.13),rgba(255,255,255,.01))}
+[data-theme="light"] .dl.feat{background:linear-gradient(160deg,rgba(14,154,138,.14),rgba(255,255,255,.7))}
+.dl .tag{position:absolute;right:14px;top:14px;font-family:var(--mono);font-size:8px;letter-spacing:.1em;background:var(--acc);color:var(--acc-ink);padding:4px 7px;border-radius:5px}
+.dl .os{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
+.dl h3{font-size:19px;letter-spacing:-.02em;margin:0 0 5px}
+.dl .ver{font-family:var(--mono);font-size:9.5px;color:var(--faint)}
+.dl .meta{font-size:12px;line-height:1.5;color:var(--dim);margin:12px 0 20px}
+.dl .btn{margin-top:auto;justify-content:center}
+.dl.flash{animation:flash .9s ease}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(47,227,200,.55)}100%{box-shadow:0 0 0 26px rgba(47,227,200,0)}}
+.dl-badges{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.dl-badges span::before{content:"✓ ";color:var(--acc)}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:0 50px;border-top:1px solid var(--stroke2)}
+details{border-bottom:1px solid var(--stroke2);padding:20px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:18px;font-size:16.5px;font-weight:600;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--acc);font-size:17px}
+details[open] summary::after{content:"−"}
+details p{margin:13px 0 0;color:var(--dim);font-size:14px;line-height:1.65;max-width:520px}
+
+/* ---------- CHANGELOG TERMINAL ---------- */
+.term{border:1px solid var(--stroke);border-radius:18px;background:rgba(3,16,15,.85);overflow:hidden;backdrop-filter:blur(10px)}
+[data-theme="light"] .term{background:#fff}
+.term-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--stroke2);font-family:var(--mono);font-size:9.5px;color:var(--faint);background:rgba(255,255,255,.02)}
+[data-theme="light"] .term-bar{background:rgba(14,154,138,.04)}
+.term-bar i{width:7px;height:7px;border-radius:50%;background:#1e2d22}
+[data-theme="light"] .term-bar i{background:#cfe0dd}
+.term-bar i:first-child{background:#2b6a45}
+.term-body{padding:26px 28px}
+.tl{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:18px 0;border-bottom:1px dashed var(--stroke2)}
+.tl:last-child{border-bottom:0}
+.tl .v{font-family:var(--mono);font-size:11px;color:var(--acc);line-height:1.6}
+.tl .v span{display:block;color:var(--faint)}
+.tl h3{font-size:17px;margin:0 0 10px;font-weight:650}
+.tl ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.tl li{font-family:var(--mono);font-size:11.5px;color:var(--dim);display:flex;gap:9px}
+.tl li::before{content:"›";color:var(--acc)}
+
+/* ---------- FINAL ---------- */
+.final{position:relative;padding:110px 0;text-align:center;overflow:hidden;border-top:1px solid var(--stroke2)}
+.final::before{content:"";position:absolute;left:50%;top:45%;width:900px;height:520px;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(47,227,200,.15),transparent 64%)}
+[data-theme="light"] .final::before{background:radial-gradient(ellipse,rgba(14,154,138,.12),transparent 64%)}
+.final h2{margin:0 auto 18px;max-width:760px;position:relative}
+.final p{color:var(--dim);max-width:500px;margin:0 auto 28px;position:relative;line-height:1.6}
+.final .cta-row{justify-content:center;position:relative}
+.final .label{justify-content:center}
+
+/* ---------- FOOTER ---------- */
+footer{border-top:1px solid var(--stroke2);padding:34px 0;background:rgba(3,16,15,.8);position:relative;z-index:1}
+[data-theme="light"] footer{background:#E7F0EF}
+.ft{display:flex;flex-wrap:wrap;gap:26px;align-items:center}
+.ft .links{display:flex;gap:20px;margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.ft .copy{width:100%;border-top:1px solid var(--stroke2);padding-top:18px;font-family:var(--mono);font-size:9px;letter-spacing:.05em;color:var(--faint)}
+
+/* ---------- STICKY CTA ---------- */
+.sticky{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:12px;padding:9px 11px 9px 20px;border-radius:999px;border:1px solid rgba(47,227,200,.26);background:rgba(6,24,23,.82);backdrop-filter:blur(22px);box-shadow:0 24px 70px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.03)}
+[data-theme="light"] .sticky{background:rgba(255,255,255,.86);box-shadow:0 24px 70px rgba(10,40,35,.2)}
+.sticky .lbl{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.sticky .lbl b{color:var(--acc);font-weight:400}
+.sticky .btn{padding:11px 18px;font-size:12px}
+
+/* ---------- REVEAL / TOAST ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-.lm{overflow:hidden}
-.lm.rv{opacity:1;transform:none}
-.lm .lm-i{display:block;transform:translateY(112%);transition:transform 1s .1s cubic-bezier(.2,.7,.2,1)}
-.lm.in .lm-i{transform:none}
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,16px);z-index:80;padding:10px 18px;border-radius:999px;border:1px solid rgba(47,227,200,.3);background:rgba(6,24,23,.9);color:var(--acc);font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;opacity:0;pointer-events:none;transition:.3s;backdrop-filter:blur(14px)}
+[data-theme="light"] .toast{background:#fff}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 
-.compare{padding:60px 0 90px}
-.vs-wrap{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--panel);box-shadow:var(--sh)}
-table.vs{width:100%;border-collapse:collapse}
-.vs th,.vs td{padding:16px 22px;text-align:left;border-bottom:1px solid var(--line);font-size:.93rem;vertical-align:top}
-.vs thead th{font-family:var(--fm);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);background:var(--bg2)}
-.vs thead th.h-suit{color:var(--acc)}
-.vs td:first-child{font-family:var(--fm);color:var(--dim);font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;width:130px}
-.vs td.other{color:var(--muted)}
-.vs td.other::before{content:"✕";color:var(--red);font-family:var(--fm);margin-right:10px}
-.vs td.suit{color:var(--txt);background:linear-gradient(90deg,rgba(47,227,200,.07),transparent 80%);font-weight:500}
-.vs td.suit::before{content:"✓";color:var(--acc);font-family:var(--fm);margin-right:10px;font-weight:600}
-.vs tr:last-child td{border-bottom:none}
-.vs tbody tr{transition:background .2s}
-.vs tbody tr:hover{background:rgba(47,227,200,.04)}
-.vs-verdict{padding:16px 22px;font-family:var(--fm);font-size:.72rem;letter-spacing:.08em;color:var(--acc);background:#03100F;border-top:1px solid var(--line);text-transform:uppercase}
-[data-theme="light"] .vs-verdict{background:#E7F3F1}
-
-.features{padding:90px 0}
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.bcard{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:28px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
-.bcard:hover{transform:translateY(-5px);border-color:var(--line2);box-shadow:var(--sh)}
-.bcard::before,.bcard::after{content:"";position:absolute;width:22px;height:22px;border:2px solid var(--acc);opacity:0;transition:opacity .3s,transform .3s}
-.bcard::before{top:10px;left:10px;border-right:none;border-bottom:none;border-radius:6px 0 0 0;transform:translate(6px,6px)}
-.bcard::after{bottom:10px;right:10px;border-left:none;border-top:none;border-radius:0 0 6px 0;transform:translate(-6px,-6px)}
-.bcard:hover::before,.bcard:hover::after{opacity:1;transform:none}
-.bcard .idx{position:absolute;top:22px;right:24px;font-family:var(--fm);font-size:.68rem;color:var(--dim)}
-.bcard .ic{width:46px;height:46px;border-radius:12px;background:rgba(47,227,200,.08);border:1px solid var(--line2);display:grid;place-items:center;color:var(--acc);margin-bottom:20px}
-.bcard h3{font-size:1.16rem;margin-bottom:10px}
-.bcard p{color:var(--muted);font-size:.9rem}
-.bcard .mini{margin-top:20px;border-top:1px dashed var(--line);padding-top:14px;font-family:var(--fm);font-size:.7rem;color:var(--dim);line-height:1.9}
-.bcard .mini i{font-style:normal;color:var(--acc)}
-.s3{grid-column:span 3}.s2{grid-column:span 2}.s6{grid-column:span 6}
-.bcard.wide{display:flex;flex-wrap:wrap;gap:26px;align-items:center}
-.bcard.wide>div:first-child{flex:1 1 300px}
-.chips{display:flex;flex-wrap:wrap;gap:9px;flex:1 1 320px}
-.chips span{font-family:var(--fm);font-size:.68rem;letter-spacing:.06em;border:1px solid var(--line2);color:var(--muted);border-radius:99px;padding:7px 12px;transition:.25s}
-.chips span:hover{color:var(--acc);border-color:var(--acc);transform:translateY(-2px)}
-
-.ledger{margin-top:70px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
-.led{display:flex;gap:18px;padding:22px 6px;border-bottom:1px solid var(--line);transition:transform .25s,background .25s;align-items:flex-start}
-.led:hover{transform:translateX(8px);background:linear-gradient(90deg,rgba(47,227,200,.05),transparent)}
-.led .n{font-family:var(--fm);font-size:.72rem;color:var(--acc);padding-top:4px;min-width:26px}
-.led h4{font-family:var(--fd);font-size:1.02rem;margin-bottom:5px}
-.led p{color:var(--muted);font-size:.86rem}
-
-.privacy{padding:40px 0 90px}
-.priv-panel{position:relative;border:1px solid var(--line2);border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#041614,#050a07);padding:clamp(32px,6vw,72px)}
-[data-theme="light"] .priv-panel{background:linear-gradient(160deg,#E8F6F4,#DCEFEC)}
-.priv-panel::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(47,227,200,.045) 0 1px,transparent 1px 4px);pointer-events:none}
-.priv-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center;position:relative;z-index:1}
-.priv-panel h2{font-size:clamp(1.9rem,4vw,3.1rem);line-height:1.08;margin-bottom:20px}
-.priv-panel h2 em{font-style:normal;color:var(--acc)}
-.priv-panel .ptxt{color:var(--muted);max-width:560px}
-.priv-stats{display:grid;gap:14px}
-.pstat{border:1px solid var(--line2);border-radius:16px;background:rgba(47,227,200,.05);padding:18px 22px;display:flex;align-items:baseline;gap:14px;transition:transform .25s;flex-wrap:wrap}
-.pstat:hover{transform:translateX(-6px)}
-.pstat b{font-family:var(--fm);font-size:1.6rem;color:var(--acc);min-width:64px}
-.pstat span{color:var(--muted);font-size:.85rem}
-.founder{margin-top:56px;display:flex;gap:22px;align-items:center;border-top:1px dashed var(--line2);padding-top:36px;position:relative;z-index:1;flex-wrap:wrap}
-.founder .avatar{width:74px;height:74px;border-radius:50%;border:2px solid var(--acc);box-shadow:0 0 0 5px rgba(47,227,200,.12);display:grid;place-items:center;font-family:var(--fd);font-weight:700;font-size:1.4rem;color:var(--acc);background:radial-gradient(circle at 30% 25%,rgba(47,227,200,.18),rgba(47,227,200,.04));flex:none}
-.founder blockquote{flex:1 1 340px;font-family:var(--fd);font-size:1.04rem;line-height:1.55;color:var(--txt)}
-.founder .who b{display:block;color:var(--acc);font-family:var(--fm);font-size:.78rem;letter-spacing:.1em;margin-top:10px}
-.founder .who span{color:var(--dim);font-family:var(--fm);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
-
-.android{padding:90px 0;background:var(--bg2);border-block:1px solid var(--line)}
-.and-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
-.and-sticky{position:sticky;top:110px}
-.phone-wrap{max-width:330px;margin:0 auto}
-.phone-frame{position:relative;aspect-ratio:9/16;border-radius:28px;overflow:hidden;border:1px solid var(--line2);background:#051412;box-shadow:var(--sh),0 0 90px rgba(47,227,200,.14);animation:float 7s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-14px) rotate(-1deg)}}
-.phone-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .7s,transform .7s}
-.phone-frame img.on{opacity:1;transform:none}
-.phone-tag{position:absolute;top:14px;right:14px;z-index:3;background:var(--acc);color:var(--acc-ink);font-family:var(--fm);font-size:.64rem;font-weight:600;letter-spacing:.1em;padding:7px 13px;border-radius:99px;box-shadow:0 8px 24px rgba(47,227,200,.35)}
-.phone-cap{text-align:center;font-family:var(--fm);font-size:.72rem;color:var(--acc);letter-spacing:.12em;margin-top:18px;text-transform:uppercase;min-height:1.4em}
-.phone-dots{display:flex;justify-content:center;gap:9px;margin-top:12px}
-.phone-dots button{width:9px;height:9px;border-radius:50%;border:1px solid var(--line2);background:transparent;padding:0;transition:.25s}
-.phone-dots button:hover{border-color:var(--acc)}
-.phone-dots button.on{background:var(--acc);border-color:var(--acc);transform:scale(1.35)}
-.and-feat{display:flex;gap:18px;padding:24px 4px;border-bottom:1px solid var(--line)}
-.and-feat:first-child{border-top:1px solid var(--line)}
-.and-feat .ic{width:42px;height:42px;flex:none;border-radius:11px;border:1px solid var(--line2);background:rgba(47,227,200,.07);color:var(--acc);display:grid;place-items:center}
-.and-feat h4{font-family:var(--fd);font-size:1.04rem;margin-bottom:5px}
-.and-feat p{color:var(--muted);font-size:.88rem}
-.and-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-
-.showcase{padding:90px 0}
-.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
-.tab{position:relative;overflow:hidden;font-family:var(--fm);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:11px 18px;transition:.25s;white-space:nowrap}
-.tab:hover{color:var(--txt);border-color:var(--line2)}
-.tab.active{color:var(--acc-ink);background:var(--acc);border-color:var(--acc)}
-.tab .prog{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--acc-ink)}
-.tab.active .prog{animation:prog 6s linear forwards}
-@keyframes prog{to{width:100%}}
-.showcase:hover .tab .prog{animation-play-state:paused}
-.win{border-radius:18px}
-.panels{position:relative;aspect-ratio:16/9;min-height:340px}
-.panel{position:absolute;inset:0;opacity:0;transform:scale(1.015);transition:opacity .6s,transform .6s;pointer-events:none;display:flex}
-.panel.on{opacity:1;transform:none;pointer-events:auto}
-.panel>img{width:100%;height:100%;object-fit:cover;object-position:top}
-.panel .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 20px;background:linear-gradient(transparent,rgba(4,10,7,.92));font-family:var(--fm);font-size:.7rem;color:#8ea79a;letter-spacing:.06em;z-index:2}
-.panel .cap i{font-style:normal;color:#2FE3C8;margin-right:8px}
-.panel.split>img{width:50%;height:100%;flex:none;border-right:1px solid var(--line)}
-.panel.split .chatbox{flex:1;min-width:0}
-
-.chatbox{width:100%;display:flex;flex-direction:column;background:#051412;color:#e7f2e9;height:100%}
-.c-chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
-.c-chips .hint{font-family:var(--fm);font-size:.62rem;color:#5f7468;letter-spacing:.1em;text-transform:uppercase;align-self:center}
-.c-chip{font-family:var(--fm);font-size:.68rem;color:#B9D6D1;background:rgba(47,227,200,.06);border:1px solid var(--line2);border-radius:99px;padding:8px 13px;transition:.2s}
-.c-chip:hover{color:#2FE3C8;border-color:#2FE3C8;transform:translateY(-2px)}
-.c-msgs{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:12px;min-height:180px}
-.msg{max-width:85%;border-radius:13px;padding:11px 15px;font-size:.85rem;line-height:1.55;animation:msgin .35s cubic-bezier(.2,.7,.2,1)}
-@keyframes msgin{from{opacity:0;transform:translateY(10px)}}
-.msg.bot{background:#081211;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
-.msg.user{background:rgba(47,227,200,.14);border:1px solid var(--line2);align-self:flex-end;border-bottom-right-radius:4px}
-.c-foot{display:flex;gap:10px;padding:12px 14px;border-top:1px solid var(--line)}
-.c-input{flex:1;min-width:0;background:#061815;border:1px solid var(--line);border-radius:10px;color:#e7f2e9;font-family:var(--fb);font-size:.85rem;padding:10px 14px;outline:none}
-.c-input:focus{border-color:#2FE3C8}
-.c-send{width:42px;flex:none;border-radius:10px;border:none;background:#2FE3C8;color:#03201C;font-weight:700;font-size:1rem;transition:transform .2s}
-.c-send:hover{transform:scale(1.06)}
-
-.download{padding:90px 0;background:linear-gradient(180deg,var(--bg),var(--bg2));border-top:1px solid var(--line)}
-.dl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.dl-card{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:28px 24px;display:flex;flex-direction:column;gap:6px;transition:transform .3s,border-color .3s,box-shadow .3s;position:relative}
-.dl-card:hover{transform:translateY(-6px);border-color:var(--line2);box-shadow:var(--sh)}
-.dl-card.feat{border-color:var(--acc);background:linear-gradient(170deg,rgba(47,227,200,.08),var(--panel))}
-.dl-card .tag{position:absolute;top:-11px;right:18px;background:var(--acc);color:var(--acc-ink);font-family:var(--fm);font-size:.6rem;font-weight:600;letter-spacing:.12em;padding:5px 11px;border-radius:99px}
-.dl-card .os-ic{width:46px;height:46px;border-radius:12px;border:1px solid var(--line2);background:rgba(47,227,200,.07);color:var(--acc);display:grid;place-items:center;margin-bottom:14px;font-family:var(--fm);font-size:1.15rem;font-weight:600}
-.dl-card h3{font-size:1.1rem}
-.dl-card .ver{font-family:var(--fm);font-size:.66rem;color:var(--dim);letter-spacing:.08em}
-.dl-card .meta{font-size:.78rem;color:var(--muted);margin:6px 0 16px;flex:1}
-.dl-btn{width:100%}
-.dl-card.flash{animation:flash 1.2s ease}
-@keyframes flash{0%,60%{box-shadow:0 0 0 3px var(--acc),0 0 50px rgba(47,227,200,.35)}100%{box-shadow:none}}
-.dl-badges{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:36px}
-.dl-badges span{font-family:var(--fm);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line2);border-radius:99px;padding:9px 18px}
-.dl-badges span i{font-style:normal;color:var(--acc);margin-right:6px}
-.dl-badges span em{font-style:normal}
-
-.changelog{padding:90px 0}
-.tl-line{position:relative;margin-left:8px;border-left:2px solid var(--line2);padding-left:38px;display:flex;flex-direction:column;gap:34px}
-.cl-item{position:relative;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:26px 28px;transition:border-color .3s,transform .3s}
-.cl-item:hover{border-color:var(--line2);transform:translateX(6px)}
-.cl-item::before{content:"";position:absolute;left:-45px;top:30px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
-.cl-item.old::before{border-color:var(--dim)}
-.cl-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
-.cl-head h3{font-size:1.18rem}
-.cl-head .v{font-family:var(--fm);font-size:.64rem;color:var(--acc);border:1px solid var(--line2);border-radius:99px;padding:5px 12px;letter-spacing:.06em}
-.cl-head .date{font-family:var(--fm);font-size:.66rem;color:var(--dim);letter-spacing:.1em}
-.cl-item ul{list-style:none;display:grid;gap:8px}
-.cl-item li{color:var(--muted);font-size:.9rem;padding-left:22px;position:relative}
-.cl-item li::before{content:"▸";position:absolute;left:2px;color:var(--acc)}
-
-footer{border-top:1px solid var(--line);background:#040806;color:#8ea79a;padding:56px 0 34px}
-[data-theme="light"] footer{background:#0d1512;color:#9db4a6}
-.ft{display:flex;flex-wrap:wrap;gap:30px;align-items:center;justify-content:space-between}
-.ft .logo{color:#e7f2e9}
-.ft-links{display:flex;gap:22px;flex-wrap:wrap}
-.ft-links a{font-family:var(--fm);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;transition:color .2s}
-.ft-links a:hover{color:#2FE3C8}
-.ft-copy{width:100%;text-align:center;font-family:var(--fm);font-size:.7rem;color:#5f7468;margin-top:26px;letter-spacing:.05em}
-
-.fab{position:fixed;right:26px;bottom:26px;z-index:120;width:58px;height:58px;border-radius:50%;background:var(--acc);color:var(--acc-ink);border:none;display:grid;place-items:center;box-shadow:0 12px 34px rgba(47,227,200,.35);transition:transform .25s}
-.fab:hover{transform:scale(1.08) rotate(6deg)}
-.fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--acc);animation:ring 2.4s ease-out infinite}
-@keyframes ring{to{transform:scale(1.7);opacity:0}}
-.fab-panel{position:fixed;right:26px;bottom:98px;z-index:120;width:min(360px,calc(100vw - 40px));border:1px solid var(--line2);border-radius:18px;background:var(--panel);box-shadow:var(--sh);overflow:hidden;opacity:0;transform:translateY(16px) scale(.97);pointer-events:none;transition:.35s cubic-bezier(.2,.7,.2,1)}
-.fab-panel.open{opacity:1;transform:none;pointer-events:auto}
-.fab-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--bg2);border-bottom:1px solid var(--line)}
-.fab-head .bot{width:38px;height:38px;flex:none;border-radius:10px;background:rgba(47,227,200,.1);border:1px solid var(--line2);display:grid;place-items:center;color:var(--acc)}
-.fab-head b{font-family:var(--fd);font-size:.92rem;display:block}
-.fab-head span{font-family:var(--fm);font-size:.6rem;color:var(--acc);letter-spacing:.08em}
-.fab-panel .c-msgs{height:240px;min-height:0}
-.fab-panel .c-chips{border-top:1px solid var(--line);border-bottom:none}
-
-.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,90px);z-index:200;background:#03100F;color:#2FE3C8;border:1px solid var(--line2);border-radius:12px;padding:12px 22px;font-family:var(--fm);font-size:.72rem;letter-spacing:.04em;transition:transform .4s cubic-bezier(.2,.7,.2,1);box-shadow:var(--sh);max-width:calc(100vw - 28px);text-align:center}
-.toast.on{transform:translate(-50%,0)}
-
-@media(max-width:1100px){.hero-grid{gap:40px}}
-@media(max-width:960px){
-  .hero{padding:44px 0 40px}
-  .hero-grid{grid-template-columns:1fr}
-  .hero p.lead{max-width:none}
-  .mani{max-width:none}
-  .orbit{inset:-26px -14px auto auto}
-  .band-grid{grid-template-columns:1fr 1fr}
-  .s3,.s2{grid-column:span 6}
-  .priv-grid{grid-template-columns:1fr;gap:34px}
-  .and-grid{grid-template-columns:1fr;gap:44px}
-  .and-sticky{position:static}
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1060px){
+  .hero{padding-top:120px}
+  .hero-grid{grid-template-columns:1fr;gap:60px}
+  .comp{max-width:720px;min-height:500px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .tiles{grid-template-columns:1fr 1fr}
+  .tile.wide{grid-column:span 2}
+  .shots{grid-template-columns:1fr 1fr}
+  .shot.big{grid-row:span 1;grid-column:span 2}
+  .nav-links{display:none}
+  .nav-ctl{margin-left:auto}
+  .burger{display:grid}
+  .priv .inner{grid-template-columns:1fr}
+  .and-head{flex-direction:column;align-items:flex-start;gap:20px}
   .dl-grid{grid-template-columns:1fr 1fr}
+  .faq{grid-template-columns:1fr}
+  .nav-pill{display:none}
 }
-@media(max-width:820px){
-  .ledger{grid-template-columns:1fr;gap:0}
-  .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:8px}
-  .tabs::-webkit-scrollbar{display:none}
-  .tab{flex:none}
-  table.vs,table.vs tbody,table.vs tr,table.vs td{display:block;width:100%}
-  .vs thead{display:none}
-  .vs tbody tr{border-bottom:1px solid var(--line);padding:8px 0;background:var(--bg2)}
-  .vs tbody tr:hover{background:rgba(47,227,200,.05)}
-  .vs td{border:none;padding:9px 20px}
-  .vs td:first-child{color:var(--acc);padding-bottom:2px;width:auto}
-  .vs td.suit{background:linear-gradient(90deg,rgba(47,227,200,.09),transparent)}
-  .panel.split{flex-direction:column}
-  .panel.split>img{width:100%;height:42%;flex:none;border-right:none;border-bottom:1px solid var(--line)}
-}
-@media(max-width:640px){
-  .wrap{padding:0 16px}
-  .hero h1{font-size:clamp(2rem,8.4vw,2.8rem)}
-  .cta-row .btn{flex:1 1 100%}
-  .cta-row .btn-ghost{flex:1 1 40%}
-  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:20px 26px}
-  .term-body{font-size:.7rem;padding:14px;min-height:212px;line-height:1.95}
-  .band{padding:50px 0}
-  .band-grid{grid-template-columns:1fr}
-  .features,.android,.showcase,.download,.changelog{padding:60px 0}
-  .compare{padding:40px 0 60px}
-  .bcard{padding:22px}
-  .bcard.wide{flex-direction:column;align-items:flex-start}
-  .panels{aspect-ratio:4/3;min-height:430px}
-  .panel .cap{font-size:.62rem;padding:10px 14px}
-  .panel .c-msgs{min-height:80px}
-  .phone-wrap{max-width:270px}
-  .priv-panel{padding:28px 20px;border-radius:18px}
-  .founder .avatar{width:60px;height:60px;font-size:1.15rem}
-  .founder blockquote{font-size:.95rem;flex:1 1 100%}
-  .pstat b{min-width:56px;font-size:1.4rem}
+@media(max-width:680px){
+  body{padding-bottom:86px}
+  .wrap{padding:0 18px}
+  .nav-in{padding:12px 18px}
+  .mnav{padding:4px 18px 14px}
+  .hero{padding:104px 0 60px}
+  h1{font-size:clamp(38px,11.5vw,56px)}
+  .comp{min-height:330px}
+  .desktop{width:84%}
+  .phone{width:30%}
+  .comp-chip{right:0;bottom:0;padding:10px 12px}
+  .comp-chip b{font-size:15px}
+  .comp-label{display:none}
+  .mini-stats{gap:20px;flex-wrap:wrap}
+  .strip .wrap{gap:14px 24px;font-size:8.5px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat{padding:20px}
+  .sec{padding:70px 0}
+  .tiles{grid-template-columns:1fr}
+  .tile.wide{grid-column:span 1}
+  .shots{grid-template-columns:1fr}
+  .shot.big{grid-column:span 1}
+  .shot{min-height:170px}
+  .cmp-wrap{overflow-x:auto}
+  table{min-width:640px}
+  .priv{padding:32px 20px;border-radius:18px}
+  .priv::before{font-size:260px}
   .dl-grid{grid-template-columns:1fr}
-  .tl-line{padding-left:22px;margin-left:2px}
-  .cl-item{padding:20px 18px}
-  .cl-item::before{left:-29px;width:10px;height:10px}
-  .cl-item:hover{transform:none}
-  .fab{right:16px;bottom:16px;width:52px;height:52px}
-  .fab-panel{right:10px;left:10px;bottom:80px;width:auto}
-  .ft{justify-content:center;text-align:center}
-  .ft-links{justify-content:center}
-}
-@media(max-width:420px){
-  .badge-row .pill{font-size:.58rem;padding:6px 10px}
-}
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
-  html{scroll-behavior:auto}
-  .rv,.lm .lm-i{opacity:1!important;transform:none!important}
+  .tl{grid-template-columns:1fr;gap:8px}
+  .os-select{display:none}
+  .nav-cta{display:none}
+  .sticky{left:10px;right:10px;bottom:10px;transform:none;justify-content:space-between;padding:8px 10px}
+  .sticky .lbl{display:none}
+  .sticky .btn{flex:1;justify-content:center}
+  .ft .links{margin-left:0}
 }
 </style>
 </head>
 <body id="top">
-<div class="noise" aria-hidden="true"></div>
-
-<div class="ticker" aria-hidden="true"><div class="tk-track" id="tkTrack"></div></div>
 
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="logo" href="#top" aria-label="SuitAI Pro">
-      <span class="logo-mark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h16"/></svg></span>
-      Suit<b>AI</b>&nbsp;Pro<span class="cur"></span>
+      <span class="logo-mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h16"/></svg></span>
+      Suit<b>AI</b>&nbsp;Pro
     </a>
     <nav class="nav-links" aria-label="principal">
       <a href="#features" data-i18n="nav_features">Características</a>
@@ -466,6 +382,7 @@ footer{border-top:1px solid var(--line);background:#040806;color:#8ea79a;padding
       <a href="#novedades" data-i18n="nav_news">Novedades</a>
     </nav>
     <div class="nav-ctl">
+      <span class="nav-pill">PC v2.3.6 / ANDROID v2.10.54</span>
       <select class="os-select" id="osSelect" aria-label="Sistema Operativo">
         <option value="" data-i18n="os_label">Sistema Operativo</option>
         <option value="windows">Windows 10/11</option>
@@ -497,79 +414,198 @@ footer{border-top:1px solid var(--line);background:#040806;color:#8ea79a;padding
   </nav>
 </header>
 
-<main>
-<!-- HERO -->
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
       <div class="badge-row">
-        <span class="pill"><span class="dot"></span><span data-i18n="hero_pill">Disponible ahora — Sin conexión requerida</span></span>
-        <span class="pill amber">V2.3.6</span>
+        <span class="badge g"><i></i><span data-i18n="hero_pill">Disponible ahora — Sin conexión requerida</span></span>
+        <span class="badge" data-i18n="hero_local">100% local</span>
       </div>
-      <h1><span id="h1a" data-i18n="hero_h1a">La IA que protege</span><span class="l2" id="h1b" data-i18n="hero_h1b">tu privacidad_</span></h1>
-      <p class="lead rv"><span data-i18n="hero_lead1">Experimenta el futuro de la inteligencia artificial que funciona </span><b data-i18n="hero_lead2">completamente en tu dispositivo</b><span data-i18n="hero_lead3">. Sin comprometer datos, sin latencias, sin límites.</span></p>
-      <div class="cta-row rv">
+      <h1><span id="h1a" data-i18n="hero_h1a">La IA que protege</span><span class="gwrap"><span class="g" id="h1b" data-i18n="hero_h1b">tu privacidad_</span><span class="cur"></span></span></h1>
+      <p class="lead"><span data-i18n="hero_lead1">Experimenta el futuro de la inteligencia artificial que funciona </span><b data-i18n="hero_lead2">completamente en tu dispositivo</b><span data-i18n="hero_lead3">. Sin comprometer datos, sin latencias, sin límites.</span></p>
+      <div class="cta-row">
         <a class="btn btn-acc" id="heroDl" href="https://mega.nz/folder/EGhjHQqB#VkMG3VwtbTxa5sHmK-pcHg" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
-          <span id="heroDlLabel">Descargar para Windows</span></a>
-        <a class="btn btn-line" href="https://mega.nz/folder/VGghDRQS#6vK_lBZLT7GhSbcFGopZjw" target="_blank" rel="noopener" data-i18n="hero_cta_android">Descargar Android</a>
-        <a class="btn btn-ghost" href="#interfaz" data-i18n="hero_demo">Ver Demo →</a>
-        <a class="btn btn-ghost" href="#novedades" style="color:var(--dim)" data-i18n="nav_news">Novedades</a>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
+          <span id="heroDlLabel">Descargar para Windows</span>
+        </a>
+        <a class="btn btn-ghost" href="https://mega.nz/folder/VGghDRQS#6vK_lBZLT7GhSbcFGopZjw" target="_blank" rel="noopener" data-i18n="hero_cta_android">Descargar Android</a>
       </div>
-      <div class="hero-stats rv">
-        <div><b class="count" data-count="47835">0</b><span data-i18n="stat_active">Usuarios activos</span></div>
-        <div><b class="count" data-count="1245">0</b><span data-i18n="stat_today">Procesados hoy</span></div>
-        <div><b class="g"><span class="count" data-count="100">0</span>%</b><span data-i18n="stat_privacy">Privacidad</span></div>
-        <div><b class="g count" data-count="0">0</b><span data-i18n="stat_cloud">Datos enviados a la nube</span></div>
+      <div class="os-chips"><span>Windows 10/11</span><span>macOS</span><span>Linux</span><span>Android 10+</span></div>
+      <div class="mini-stats">
+        <div><b><span class="count" data-count="50">50</span>K+</b><span data-i18n="band_users">Usuarios satisfechos</span></div>
+        <div><b><span class="count" data-count="2.5" data-dec="1">2.5</span>M+</b><span data-i18n="band_queries">Consultas procesadas</span></div>
+        <div><b><span class="count" data-count="99.9" data-dec="1">99.9</span>%</b><span data-i18n="band_uptime">Tiempo de funcionamiento</span></div>
+        <div><b class="g count" data-count="0">0</b><span data-i18n="band_zero">Datos enviados a la nube</span></div>
       </div>
-      <blockquote class="mani rv" data-i18n="mani">SuitAI es la revolución en inteligencia artificial personal. Imagina tener ChatGPT, pero que funcione completamente en tu ordenador sin enviar ni un solo dato a internet.</blockquote>
     </div>
-    <div class="term-zone rv">
-      <div class="orbit" aria-hidden="true"></div>
-      <div class="term" id="term">
-        <div class="term-bar"><i></i><i></i><i></i><span>suitaipro-core ~ terminal local</span></div>
-        <div class="term-body" id="termBody" aria-live="off"></div>
+
+    <div class="comp">
+      <span class="comp-label">Workspace / local</span>
+      <div class="ring"></div>
+      <div class="desktop">
+        <div class="bar"><i></i><i></i><i></i>suitai://panel-principal</div>
+        <img src="img/home.png" alt="Panel principal de SuitAI Pro" width="2549" height="1235">
       </div>
-      <div class="win home-preview">
-        <div class="win-bar"><i></i><i></i><i></i><span>suitai://panel-principal</span></div>
-        <img src="https://aurenox-global.github.io/suitai/img/home.png" alt="Panel principal de SuitAI" loading="lazy">
+      <div class="phone"><img src="foto/foto1.jpeg" alt="SuitAI Pro para Android" loading="lazy"></div>
+      <div class="comp-chip">
+        <span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg></span>
+        <div><b>0 bytes</b><small data-i18n="priv_s1">bytes · Datos enviados</small></div>
       </div>
-      <div class="assist-card" id="assistCard">
-        <div class="bot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4m-6 1v2m12-2v2"/><circle cx="9.5" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="13" r="1.1" fill="currentColor" stroke="none"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <span>● <b>PC v2.3.6</b></span>
+    <span>● <b>ANDROID v2.10.54</b></span>
+    <span id="tkTrack"></span>
+  </div>
+</div>
+
+<section class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><b><span class="count" data-count="50">50</span>K+</b><span data-i18n="band_users">Usuarios satisfechos</span></div>
+    <div class="stat"><b><span class="count" data-count="2.5" data-dec="1">2.5</span>M+</b><span data-i18n="band_queries">Consultas procesadas</span></div>
+    <div class="stat"><b><span class="count" data-count="99.9" data-dec="1">99.9</span>%</b><span data-i18n="band_uptime">Tiempo de funcionamiento</span></div>
+    <div class="stat"><b class="g count" data-count="0">0</b><span data-i18n="band_zero">Datos enviados a la nube</span></div>
+  </div>
+</section>
+
+<section class="sec" id="features" style="padding-top:20px">
+  <div class="wrap">
+    <span class="label"><i>01 ·</i><span data-i18n="feat_label">// 02 · Características</span></span>
+    <h2><span data-i18n="feat_title_a">Todo el poder.</span><br><em data-i18n="feat_title_b">Ninguna fuga.</em></h2>
+    <p class="sub" data-i18n="feat_sub">Descubre por qué más de 50.000 usuarios han elegido SuitAI como su solución de IA definitiva.</p>
+    <div class="tiles">
+      <article class="tile wide">
+        <div class="row"><span class="idx">/01</span><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M9 11h6M9 14h4"/></svg></span></div>
+        <h3 data-i18n="f1_t">Chat Inteligente Avanzado</h3>
+        <p data-i18n="f1_d">Conversaciones naturales con IA de última generación. Ve el razonamiento completo detrás de cada respuesta.</p>
+        <div class="snip" data-i18n-html="f1_m">&gt; usuario: explica RAG<br>&gt; suitai: <i>analizando contexto local…</i> ✓</div>
+      </article>
+      <article class="tile">
+        <div class="row"><span class="idx">/02</span><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M13 5l-2 14"/></svg></span></div>
+        <h3 data-i18n="f2_t">Editor de Código Profesional</h3>
+        <p data-i18n="f2_d">Terminal integrado, sintaxis destacada, ejecución en tiempo real y asistencia de IA para programar.</p>
+      </article>
+      <article class="tile">
+        <div class="row"><span class="idx">/03</span><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13h6M9 17h6"/></svg></span></div>
+        <h3 data-i18n="f3_t">Análisis Inteligente de Documentos</h3>
+        <p data-i18n="f3_d">Sube PDFs y documentos; obtén resúmenes instantáneos, análisis profundos y respuestas precisas.</p>
+      </article>
+      <article class="tile">
+        <div class="row"><span class="idx">/04</span><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg></span></div>
+        <h3 data-i18n="f4_t">Seguridad Máxima</h3>
+        <p data-i18n="f4_d">Tus datos nunca salen de tu dispositivo. Privacidad real, no promesas vacías.</p>
+      </article>
+      <article class="tile">
+        <div class="row"><span class="idx">/05</span><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></span></div>
+        <h3 data-i18n="f5_t">Automatización y DevOps</h3>
+        <p data-i18n="f5_d">Integra Ollama sin esfuerzo. Automatiza tareas, gestiona el versionado, optimiza rendimiento y depura desde la terminal.</p>
+      </article>
+      <article class="tile green">
+        <div class="row"><span class="idx">/06</span><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span></div>
+        <h3 data-i18n="f6_t">Personalización Multimodal Extrema</h3>
+        <p data-i18n="f6_d">Cross-platform nativo (macOS, Linux, Windows 10/11, Android). Soporta modelos custom, visión, OCR, TTS avanzado, roleplay y más.</p>
+        <div class="chips">
+          <span>macOS</span><span>Linux</span><span>Windows 10/11</span><span>Android</span><span data-i18n="chip_custom">Modelos custom</span><span data-i18n="chip_vision">Visión</span><span>OCR</span><span data-i18n="chip_tts">TTS avanzado</span><span>Roleplay</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="interfaz" style="padding-top:0">
+  <div class="wrap">
+    <span class="label"><i>02 ·</i><span data-i18n="sc_label">// 05 · Interfaz del Futuro</span></span>
+    <div class="and-head">
+      <h2><span data-i18n="sc_title_a">Diseñado para la productividad,</span><br><em data-i18n="sc_title_b">construido para la privacidad.</em></h2>
+    </div>
+    <div class="shots">
+      <div class="shot big">
+        <img src="img/editor_de_codigo.png" alt="Editor de código de SuitAI" loading="lazy">
+        <div class="over"><b data-i18n="chip_code">Asistente de Código</b><span>terminal</span></div>
+      </div>
+      <div class="shot">
+        <img src="img/chat_con_pdf.png" alt="Análisis de PDFs" loading="lazy">
+        <div class="over"><b data-i18n="chip_docs">Análisis de Documentos</b><span>RAG · PDF</span></div>
+      </div>
+      <div class="shot">
+        <img src="img/generacion_imagen.png" alt="Generación de imágenes" loading="lazy">
+        <div class="over"><b data-i18n="chip_gen">Generación de Imágenes</b><span>OFFLINE</span></div>
+      </div>
+      <div class="shot">
+        <img src="img/chat_con_grafica.png" alt="Visualización de datos" loading="lazy">
+        <div class="over"><b data-i18n="tab_data">Visualización de Datos</b><span>LOCAL</span></div>
+      </div>
+      <div class="shot">
+        <img src="img/chat_tutorial.png" alt="Asistente interactivo" loading="lazy">
+        <div class="over"><b data-i18n="tab_asist">Asistente Interactivo</b><span>LOCAL</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="priv">
+      <div class="inner">
         <div>
-          <b>Asistente SuitAI Pro <span class="st" data-i18n="assist_status">● EN LÍNEA Y LISTO</span></b>
-          <p data-i18n="assist_desc">¡Descubre todo lo que puedes hacer con SuitAI!</p>
+          <span class="label"><i>03 ·</i><span data-i18n="priv_label">// 03 · Privacidad</span></span>
+          <h2><span data-i18n="priv_t1">Tu Privacidad es</span> <em data-i18n="priv_t2">Sagrada</em></h2>
+          <p data-i18n="priv_txt">En un mundo donde tus datos son vendidos al mejor postor, SuitAI representa una nueva era de IA verdaderamente privada. Todo el procesamiento ocurre en tu dispositivo. Desconecta internet si quieres: SuitAI seguirá funcionando perfectamente.</p>
+          <a class="btn btn-ghost" href="#download" data-i18n="nav_cta">Descargar</a>
+        </div>
+        <div class="pst">
+          <div><b>0</b><span data-i18n="priv_s1">bytes · Datos enviados</span></div>
+          <div><b>100%</b><span data-i18n="priv_s2">Procesamiento local</span></div>
+          <div><b>∞</b><span data-i18n="priv_s3">Uso sin límites</span></div>
+        </div>
+      </div>
+      <div class="quote">
+        <div class="avatar">AM</div>
+        <div>
+          <p data-i18n="priv_quote">“Creemos en un futuro donde la inteligencia artificial no comprometa la privacidad humana. SuitAI Pro nació de la necesidad de democratizar el acceso a modelos de lenguaje avanzados, devolviendo el control total al usuario.”</p>
+          <span class="who">ANDRES MAG · <span data-i18n="priv_role">Visionary &amp; Founder</span></span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="mq-track" id="mqTrack"></div></div>
-
-<!-- BANDA STATS -->
-<section class="band">
+<section class="sec" id="android" style="padding-top:0">
   <div class="wrap">
-    <div class="band-grid rv">
-      <div class="band-item"><b><span class="count" data-count="50">0</span>K+</b><span data-i18n="band_users">Usuarios satisfechos</span></div>
-      <div class="band-item"><b><span class="count" data-count="2.5" data-dec="1">0</span>M+</b><span data-i18n="band_queries">Consultas procesadas</span></div>
-      <div class="band-item"><b><span class="count" data-count="99.9" data-dec="1">0</span>%</b><span data-i18n="band_uptime">Tiempo de funcionamiento</span></div>
-      <div class="band-item"><b class="count" data-count="0">0</b><span data-i18n="band_zero">Datos enviados a la nube</span></div>
+    <span class="label"><i>04 ·</i><span data-i18n="and_label">// 04 · Android</span></span>
+    <div class="and-head">
+      <div>
+        <h2 data-i18n="and_title">Ahora disponible en Android</h2>
+        <p class="sub"><b data-i18n="and_subb">SuitAI Pro v2.10.54 en tu Android.</b> <span data-i18n="and_sub">Toda la potencia de la inteligencia artificial privada ahora cabe en tu bolsillo. Sin conexión, sin límites, directamente en tu smartphone.</span></p>
+      </div>
+      <a class="btn btn-acc" href="https://mega.nz/folder/VGghDRQS#6vK_lBZLT7GhSbcFGopZjw" target="_blank" rel="noopener" data-i18n="hero_cta_android">Descargar Android</a>
+    </div>
+    <div class="and-tag">↔ <span data-i18n="and_scroll">Desliza para ver las 6 capacidades</span></div>
+    <div class="scroller">
+      <div class="ph-card"><div class="ph"><img src="foto/foto1.jpeg" alt="Chat IA offline en Android" loading="lazy"></div><b data-i18n="af1_t">Chat IA Offline</b><span data-i18n="af1_d">Conversaciones inteligentes sin necesitar ningún dato de internet.</span></div>
+      <div class="ph-card"><div class="ph"><img src="foto/foto2.jpeg" alt="Análisis de PDFs en Android" loading="lazy"></div><b data-i18n="af2_t">Análisis de PDFs</b><span data-i18n="af2_d">Lee y analiza documentos desde tu móvil con privacidad total.</span></div>
+      <div class="ph-card"><div class="ph"><img src="foto/foto3.jpeg" alt="Generación de imágenes en Android" loading="lazy"></div><b data-i18n="af3_t">Generación de Imágenes</b><span data-i18n="af3_d">Crea imágenes con IA directamente desde tu smartphone.</span></div>
+      <div class="ph-card"><div class="ph"><img src="foto/foto4.jpeg" alt="Asistente de código en Android" loading="lazy"></div><b data-i18n="af4_t">Asistente de Código</b><span data-i18n="af4_d">Programa y depura código con tu copiloto IA personal en Android.</span></div>
+      <div class="ph-card"><div class="ph"><img src="foto/foto5.jpeg" alt="Modelos de visión en Android" loading="lazy"></div><b data-i18n="af5_t">Modelos de Visión</b><span data-i18n="af5_d">Analiza y entiende imágenes utilizando avanzados modelos de visión locales de forma nativa.</span></div>
+      <div class="ph-card"><div class="ph"><img src="foto/foto6.jpeg" alt="RAG y visor de documentos en Android" loading="lazy"></div><b data-i18n="af6_t">RAG y Visor de Documentos</b><span data-i18n="af6_d">Aplica tecnología RAG integrada y visualiza documentos de todo tipo de manera universal sin salir de la app.</span></div>
     </div>
   </div>
 </section>
 
-<!-- COMPARATIVA -->
-<section class="compare" id="comparison">
+<section class="sec" id="comparison" style="padding-top:0">
   <div class="wrap">
-    <div class="shead">
-      <span class="slabel" data-i18n="cmp_label">// 01 · Comparativa</span>
-      <h2 class="lm rv"><span class="lm-i" data-i18n="cmp_title">SuitAI Pro vs Competencia</span></h2>
-      <p class="ssub rv" data-i18n="cmp_sub">La diferencia entre la soberanía digital y la dependencia.</p>
-    </div>
-    <div class="vs-wrap rv">
-      <table class="vs">
-        <thead><tr><th scope="col" data-i18n="th_aspect">Aspecto</th><th scope="col" data-i18n="th_others">Otras soluciones de IA</th><th scope="col" class="h-suit">SuitAI Pro ✓</th></tr></thead>
+    <span class="label"><i>05 ·</i><span data-i18n="cmp_label">// 01 · Comparativa</span></span>
+    <h2 data-i18n="cmp_title">SuitAI Pro vs Competencia</h2>
+    <p class="sub" data-i18n="cmp_sub">La diferencia entre la soberanía digital y la dependencia.</p>
+    <div class="cmp-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col" data-i18n="th_aspect">Aspecto</th><th scope="col" data-i18n="th_others">Otras soluciones de IA</th><th scope="col" class="suit">SuitAI Pro ✓</th></tr>
+        </thead>
         <tbody>
           <tr><td data-i18n="cmp_a1">Conexión</td><td class="other" data-i18n="cmp_o1">Requieren conexión constante</td><td class="suit" data-i18n="cmp_s1">Funciona completamente offline</td></tr>
           <tr><td data-i18n="cmp_a2">Privacidad</td><td class="other" data-i18n="cmp_o2">Tus datos van a la nube</td><td class="suit" data-i18n="cmp_s2">100% privado y seguro</td></tr>
@@ -580,186 +616,117 @@ footer{border-top:1px solid var(--line);background:#040806;color:#8ea79a;padding
           <tr><td data-i18n="cmp_a7">Control</td><td class="other" data-i18n="cmp_o7">Sin control real sobre el modelo</td><td class="suit" data-i18n="cmp_s7">Auditoría total y modelos custom</td></tr>
         </tbody>
       </table>
-      <div class="vs-verdict" data-i18n="cmp_verdict">→ Resultado: soberanía digital total frente a la dependencia_</div>
+      <div class="verdict" data-i18n="cmp_verdict">→ Resultado: soberanía digital total frente a la dependencia_</div>
     </div>
   </div>
 </section>
 
-<!-- FEATURES -->
-<section class="features" id="features">
+<section class="sec" id="download" style="padding-top:0">
   <div class="wrap">
-    <div class="shead">
-      <span class="slabel" data-i18n="feat_label">// 02 · Características</span>
-      <h2 class="lm rv"><span class="lm-i" data-i18n="feat_title">Características Revolucionarias</span></h2>
-      <p class="ssub rv" data-i18n="feat_sub">Descubre por qué más de 50.000 usuarios han elegido SuitAI como su solución de IA definitiva.</p>
+    <span class="label"><i>06 ·</i><span data-i18n="dl_label">// 06 · Descargas</span></span>
+    <h2><span data-i18n="dl_title">Únete a la Revolución de la IA Privada</span></h2>
+    <p class="sub" data-i18n="dl_sub">Descarga SuitAI ahora y experimenta el futuro de la inteligencia artificial personal. Sin suscripciones, sin límites, sin compromisos.</p>
+    <div class="dl-grid">
+      <div class="dl feat" id="dl-windows">
+        <span class="tag" data-i18n="dl_tag">RECOMENDADO</span>
+        <div class="os">[ WIN ]</div>
+        <h3>SuitAI Windows</h3>
+        <span class="ver">v2.3.6 · 64-bit</span>
+        <p class="meta" data-i18n="dl_meta_win">Windows 10/11 · Instalador .exe · GPU opcional</p>
+        <a class="btn btn-acc btn-sm" href="https://mega.nz/folder/EGhjHQqB#VkMG3VwtbTxa5sHmK-pcHg" target="_blank" rel="noopener" data-i18n="nav_cta">Descargar</a>
+      </div>
+      <div class="dl" id="dl-mac">
+        <div class="os">[ MAC ]</div>
+        <h3>SuitAI Mac</h3>
+        <span class="ver">v2.3.6 · Universal</span>
+        <p class="meta">macOS · Apple Silicon &amp; Intel</p>
+        <a class="btn btn-ghost btn-sm" href="https://mega.nz/folder/5TIV2RTI#HJfCpLakG-znxXHwo-WI3Q" target="_blank" rel="noopener" data-i18n="nav_cta">Descargar</a>
+      </div>
+      <div class="dl" id="dl-linux">
+        <div class="os">[ LINUX ]</div>
+        <h3>SuitAI Linux</h3>
+        <span class="ver">v2.3.6</span>
+        <p class="meta">AppImage · .deb · .rpm</p>
+        <a class="btn btn-ghost btn-sm" href="https://mega.nz/folder/da4zxToY#j6lrbLsvyOgCMdcSIrBn8g" target="_blank" rel="noopener" data-i18n="nav_cta">Descargar</a>
+      </div>
+      <div class="dl" id="dl-android">
+        <div class="os">[ ANDROID ]</div>
+        <h3>SuitAI Android</h3>
+        <span class="ver">v2.10.54</span>
+        <p class="meta" data-i18n="dl_meta_and">Android 10+ · APK directo</p>
+        <a class="btn btn-ghost btn-sm" href="https://mega.nz/folder/VGghDRQS#6vK_lBZLT7GhSbcFGopZjw" target="_blank" rel="noopener" data-i18n="nav_cta">Descargar</a>
+      </div>
     </div>
-    <div class="bento">
-      <article class="bcard s3 rv">
-        <span class="idx">/01</span>
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M9 11h6M9 14h4"/></svg></div>
-        <h3 data-i18n="f1_t">Chat Inteligente Avanzado</h3>
-        <p data-i18n="f1_d">Conversaciones naturales con IA de última generación. Ve el razonamiento completo detrás de cada respuesta.</p>
-        <div class="mini" data-i18n-html="f1_m">&gt; usuario: explica RAG<br>&gt; suitai: <i>analizando contexto local…</i> ✓</div>
-      </article>
-      <article class="bcard s3 rv">
-        <span class="idx">/02</span>
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M13 5l-2 14"/></svg></div>
-        <h3 data-i18n="f2_t">Editor de Código Profesional</h3>
-        <p data-i18n="f2_d">Terminal integrado, sintaxis destacada, ejecución en tiempo real y asistencia de IA para programar.</p>
-        <div class="mini" data-i18n-html="f2_m">$ suitai run app.py<br><i>[OK]</i> compilado en 0,42 s · 0 errores</div>
-      </article>
-      <article class="bcard s2 rv">
-        <span class="idx">/03</span>
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13h6M9 17h6"/></svg></div>
-        <h3 data-i18n="f3_t">Análisis Inteligente de Documentos</h3>
-        <p data-i18n="f3_d">Sube PDFs y documentos; obtén resúmenes instantáneos, análisis profundos y respuestas precisas.</p>
-      </article>
-      <article class="bcard s2 rv">
-        <span class="idx">/04</span>
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg></div>
-        <h3 data-i18n="f4_t">Seguridad Máxima</h3>
-        <p data-i18n="f4_d">Tus datos nunca salen de tu dispositivo. Privacidad real, no promesas vacías.</p>
-      </article>
-      <article class="bcard s2 rv">
-        <span class="idx">/05</span>
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></div>
-        <h3 data-i18n="f5_t">Automatización y DevOps</h3>
-        <p data-i18n="f5_d">Integra Ollama sin esfuerzo. Automatiza tareas, gestiona el versionado, optimiza rendimiento y depura desde la terminal.</p>
-      </article>
-      <article class="bcard s6 wide rv">
-        <div>
-          <span class="idx">/06</span>
-          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></div>
-          <h3 data-i18n="f6_t">Personalización Multimodal Extrema</h3>
-          <p data-i18n="f6_d">Cross-platform nativo (macOS, Linux, Windows 10/11, Android). Soporta modelos custom, visión, OCR, TTS avanzado, roleplay y más.</p>
-        </div>
-        <div class="chips">
-          <span>macOS</span><span>Linux</span><span>Windows 10/11</span><span>Android</span><span data-i18n="chip_custom">Modelos custom</span><span data-i18n="chip_vision">Visión</span><span>OCR</span><span data-i18n="chip_tts">TTS avanzado</span><span>Roleplay</span>
-        </div>
-      </article>
-    </div>
-    <div class="ledger">
-      <div class="led rv"><span class="n">01</span><div><h4 data-i18n="l1_t">IA Local Sin Límites</h4><p data-i18n="l1_d">Ejecuta modelos avanzados directamente en tu hardware. Sin censura, sin limitaciones de tokens, sin dependencia de servicios externos.</p></div></div>
-      <div class="led rv"><span class="n">02</span><div><h4 data-i18n="l2_t">Procesamiento Instantáneo de PDFs</h4><p data-i18n="l2_d">Arrastra cualquier PDF y obtén resúmenes ejecutivos, análisis detallados y respuestas específicas en segundos, no minutos.</p></div></div>
-      <div class="led rv"><span class="n">03</span><div><h4 data-i18n="l3_t">Generación de Contenido Premium</h4><p data-i18n="l3_d">Crea documentos profesionales, presentaciones, código y gráficos de calidad empresarial sin conexión a internet.</p></div></div>
-      <div class="led rv"><span class="n">04</span><div><h4 data-i18n="l4_t">Visualización de Datos Avanzada</h4><p data-i18n="l4_d">Transforma datos complejos en gráficos interactivos y visualizaciones profesionales sin bibliotecas externas.</p></div></div>
-      <div class="led rv"><span class="n">05</span><div><h4 data-i18n="l5_t">Búsqueda Híbrida Inteligente</h4><p data-i18n="l5_d">Combina búsquedas locales y en línea según tu preferencia. Controla completamente cuándo y cómo se accede a internet.</p></div></div>
-      <div class="led rv"><span class="n">06</span><div><h4 data-i18n="l6_t">Asistente de Programación Experto</h4><p data-i18n="l6_d">Desde scripts simples hasta aplicaciones completas. Un copiloto de código que entiende contexto y mejores prácticas.</p></div></div>
-      <div class="led rv"><span class="n">07</span><div><h4 data-i18n="l7_t">Integración Ollama y DevOps</h4><p data-i18n="l7_d">Integra SuitAI con Ollama, automatiza tareas, gestión de versionado y despliegues en tus flujos DevOps sin interrupciones.</p></div></div>
-      <div class="led rv"><span class="n">08</span><div><h4 data-i18n="l8_t">Modelos Personalizados y Hardware</h4><p data-i18n="l8_d">Carga modelos adaptados, define configuraciones personalizadas por modelo y exprime al máximo la optimización por hardware local.</p></div></div>
-      <div class="led rv"><span class="n">09</span><div><h4 data-i18n="l9_t">Contexto Supremo y Roleplay</h4><p data-i18n="l9_d">Gestión de contexto ultramejorada para una coherencia impecable en conversaciones largas y sesiones de roleplay envolventes.</p></div></div>
-      <div class="led rv"><span class="n">10</span><div><h4 data-i18n="l10_t">Multimodal y Personalización</h4><p data-i18n="l10_d">Análisis de imágenes, OCR, transcripción de audio, TTS, traducción, formato, búsqueda web y procesamiento en tiempo real con control de velocidad.</p></div></div>
-      <div class="led rv"><span class="n">11</span><div><h4 data-i18n="l11_t">Auditoría y Debugging Avanzado</h4><p data-i18n="l11_d">Depuración integral, optimización de rendimiento y modo de auditoría profesional directamente desde la terminal.</p></div></div>
-      <div class="led rv"><span class="n">12</span><div><h4 data-i18n="l12_t">Cross-Platform y Control</h4><p data-i18n="l12_d">Soporte nativo para macOS, Linux, Windows 10/11 y Android. Un entorno con fricción deliberada al integrar nuevos modelos para garantizar el máximo control experto.</p></div></div>
+    <div class="dl-badges">
+      <span data-i18n="badge1">Sin suscripciones</span><span data-i18n="badge2">Totalmente gratis</span><span data-i18n="badge3">Actualizaciones gratuitas</span><span data-i18n="badge4">Descarga oficial vía MEGA</span>
     </div>
   </div>
 </section>
 
-<!-- PRIVACIDAD -->
-<section class="privacy">
+<section class="sec" style="padding-top:0">
   <div class="wrap">
-    <div class="priv-panel rv">
-      <div class="priv-grid">
-        <div>
-          <span class="slabel" data-i18n="priv_label">// 03 · Privacidad</span>
-          <h2><span data-i18n="priv_t1">Tu Privacidad es</span> <em data-i18n="priv_t2">Sagrada</em></h2>
-          <p class="ptxt" data-i18n="priv_txt">En un mundo donde tus datos son vendidos al mejor postor, SuitAI representa una nueva era de IA verdaderamente privada. Todo el procesamiento ocurre en tu dispositivo. Desconecta internet si quieres: SuitAI seguirá funcionando perfectamente.</p>
-        </div>
-        <div class="priv-stats">
-          <div class="pstat"><b>0</b><span data-i18n="priv_s1">bytes · Datos enviados</span></div>
-          <div class="pstat"><b>100%</b><span data-i18n="priv_s2">Procesamiento local</span></div>
-          <div class="pstat"><b>∞</b><span data-i18n="priv_s3">Uso sin límites</span></div>
-        </div>
-      </div>
-      <div class="founder">
-        <div class="avatar" aria-hidden="true">AM</div>
-        <blockquote data-i18n="priv_quote">“Creemos en un futuro donde la inteligencia artificial no comprometa la privacidad humana. SuitAI Pro nació de la necesidad de democratizar el acceso a modelos de lenguaje avanzados, devolviendo el control total al usuario.”</blockquote>
-        <div class="who"><b>ANDRES MAG</b><span data-i18n="priv_role">Visionary &amp; Founder</span></div>
-      </div>
+    <span class="label"><i>07 ·</i><span data-i18n="faq_label">// 07 · Preguntas frecuentes</span></span>
+    <h2><span data-i18n="faq_title_a">Antes de</span> <em data-i18n="faq_title_b">descargar</em></h2>
+    <div class="faq" style="margin-top:36px">
+      <details open>
+        <summary data-i18n="faq_q1">¿Qué es SuitAI Pro?</summary>
+        <p data-i18n="faq_a1">SuitAI Pro es una suite de inteligencia artificial 100% local: chat avanzado, análisis de PDFs, editor de código, generación de imágenes y más — todo en tu dispositivo, sin enviar datos a internet.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq_q2">¿Necesito internet para usarlo?</summary>
+        <p data-i18n="faq_a2">No. Todo el procesamiento ocurre en tu hardware con modelos locales (Ollama, Llama-3, GLM-4.7-FLASH…). Puedes desconectar internet y SuitAI seguirá funcionando perfectamente.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq_q3">¿Tiene costos mensuales?</summary>
+        <p data-i18n="faq_a3">Cero. SuitAI Pro es totalmente gratis: sin suscripciones, sin límites de uso y con actualizaciones gratuitas para siempre.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq_q4">¿En qué sistemas operativos funciona?</summary>
+        <p data-i18n="faq_a4">Soporte nativo multiplataforma: Windows 10/11, macOS, Linux y Android. Incluye modelos custom, visión, OCR, TTS avanzado y roleplay.</p>
+      </details>
     </div>
   </div>
 </section>
 
-<!-- ANDROID -->
-<section class="android" id="android">
-  <div class="wrap and-grid">
-    <div class="and-sticky rv">
-      <div class="phone-wrap" id="phoneWrap">
-        <div class="phone-frame" id="phoneFrame">
-          <img class="on" src="https://aurenox-global.github.io/suitai/foto/foto1.jpeg" alt="SuitAI Android — Chat IA Offline">
-          <img src="https://aurenox-global.github.io/suitai/foto/foto2.jpeg" alt="SuitAI Android — Análisis de PDFs" loading="lazy">
-          <img src="https://aurenox-global.github.io/suitai/foto/foto3.jpeg" alt="SuitAI Android — Generación de Imágenes" loading="lazy">
-          <img src="https://aurenox-global.github.io/suitai/foto/foto4.jpeg" alt="SuitAI Android — Asistente de Código" loading="lazy">
-          <img src="https://aurenox-global.github.io/suitai/foto/foto5.jpeg" alt="SuitAI Android — Modelos de Visión" loading="lazy">
-          <img src="https://aurenox-global.github.io/suitai/foto/foto6.jpeg" alt="SuitAI Android — RAG y Visor de Documentos" loading="lazy">
-          <span class="phone-tag">v2.10.53</span>
-        </div>
-        <div class="phone-cap" id="phoneCap">Chat IA Offline</div>
-        <div class="phone-dots" id="phoneDots"></div>
-      </div>
-    </div>
-    <div>
-      <div class="shead">
-        <span class="slabel" data-i18n="and_label">// 04 · Android</span>
-        <h2 class="lm rv"><span class="lm-i" data-i18n="and_title">Ahora disponible en Android</span></h2>
-        <p class="ssub rv"><b style="color:var(--txt)" data-i18n="and_subb">SuitAI Pro v2.10.53 en tu Android.</b> <span data-i18n="and_sub">Toda la potencia de la inteligencia artificial privada ahora cabe en tu bolsillo. Sin conexión, sin límites, directamente en tu smartphone.</span></p>
-      </div>
-      <div>
-        <div class="and-feat rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg></div><div><h4 data-i18n="af1_t">Chat IA Offline</h4><p data-i18n="af1_d">Conversaciones inteligentes sin necesitar ningún dato de internet.</p></div></div>
-        <div class="and-feat rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></div><div><h4 data-i18n="af2_t">Análisis de PDFs</h4><p data-i18n="af2_d">Lee y analiza documentos desde tu móvil con privacidad total.</p></div></div>
-        <div class="and-feat rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m5 18 5-5 3 3 3-3 3 3"/></svg></div><div><h4 data-i18n="af3_t">Generación de Imágenes</h4><p data-i18n="af3_d">Crea imágenes con IA directamente desde tu smartphone.</p></div></div>
-        <div class="and-feat rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m8 8-5 4 5 4M16 8l5 4-5 4"/></svg></div><div><h4 data-i18n="af4_t">Asistente de Código</h4><p data-i18n="af4_d">Programa y depura código con tu copiloto IA personal en Android.</p></div></div>
-        <div class="and-feat rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.6"/></svg></div><div><h4 data-i18n="af5_t">Modelos de Visión</h4><p data-i18n="af5_d">Analiza y entiende imágenes utilizando avanzados modelos de visión locales de forma nativa.</p></div></div>
-        <div class="and-feat rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19.5V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2.5zM4 19.5A2 2 0 0 0 6 21h13"/><path d="M9 8h7"/></svg></div><div><h4 data-i18n="af6_t">RAG y Visor de Documentos</h4><p data-i18n="af6_d">Aplica tecnología RAG integrada y visualiza documentos de todo tipo de manera universal sin salir de la app.</p></div></div>
-      </div>
-      <div class="chips rv" style="margin-top:26px">
-        <span data-i18n="chip_chat">Chat Inteligente</span><span data-i18n="chip_docs">Análisis de Documentos</span><span data-i18n="chip_gen">Generación de Imágenes</span><span data-i18n="chip_code">Asistente de Código</span><span data-i18n="chip_priv">Privacidad Total</span>
-      </div>
-      <div class="and-cta rv">
-        <a class="btn btn-line" href="#interfaz" data-i18n="and_panel">Panel Principal</a>
-        <a class="btn btn-acc" href="https://mega.nz/folder/VGghDRQS#6vK_lBZLT7GhSbcFGopZjw" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
-          <span data-i18n="hero_cta_android">Descargar Android</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SHOWCASE -->
-<section class="showcase" id="interfaz">
+<section class="sec" id="novedades" style="padding-top:0">
   <div class="wrap">
-    <div class="shead">
-      <span class="slabel" data-i18n="sc_label">// 05 · Interfaz del Futuro</span>
-      <h2 class="lm rv"><span class="lm-i"><span data-i18n="sc_title_a">Diseñado para la productividad,</span><br><span data-i18n="sc_title_b">construido para la privacidad.</span></span></h2>
-    </div>
-    <div class="tabs rv" id="tabs" role="tablist">
-      <button class="tab active" data-p="p-chat" role="tab" aria-selected="true"><span data-i18n="chip_chat">Chat Inteligente</span><span class="prog"></span></button>
-      <button class="tab" data-p="p-data" role="tab" aria-selected="false"><span data-i18n="tab_data">Visualización de Datos</span><span class="prog"></span></button>
-      <button class="tab" data-p="p-docs" role="tab" aria-selected="false"><span data-i18n="chip_docs">Análisis de Documentos</span><span class="prog"></span></button>
-      <button class="tab" data-p="p-code" role="tab" aria-selected="false"><span data-i18n="tab_code">Editor de Código</span><span class="prog"></span></button>
-      <button class="tab" data-p="p-img" role="tab" aria-selected="false"><span data-i18n="chip_gen">Generación de Imágenes</span><span class="prog"></span></button>
-      <button class="tab" data-p="p-asist" role="tab" aria-selected="false"><span data-i18n="tab_asist">Asistente Interactivo</span><span class="prog"></span></button>
-    </div>
-    <div class="win rv">
-      <div class="win-bar"><i></i><i></i><i></i><span id="winTitle">suitai://chat</span></div>
-      <div class="panels">
-        <div class="panel on" id="p-chat"><img src="https://aurenox-global.github.io/suitai/img/chat.png" alt="Chat inteligente SuitAI"><div class="cap"><i>●</i><span data-i18n="cap_chat">conversaciones naturales · razonamiento visible · 0 bytes enviados</span></div></div>
-        <div class="panel" id="p-data"><img src="https://aurenox-global.github.io/suitai/img/chat_con_grafica.png" alt="Visualización de datos" loading="lazy"><div class="cap"><i>●</i><span data-i18n="cap_data">gráficos interactivos generados localmente, sin bibliotecas externas</span></div></div>
-        <div class="panel" id="p-docs"><img src="https://aurenox-global.github.io/suitai/img/chat_con_pdf.png" alt="Análisis de documentos" loading="lazy"><div class="cap"><i>●</i><span data-i18n="cap_docs">resúmenes ejecutivos y Q&amp;A sobre cualquier PDF en segundos</span></div></div>
-        <div class="panel" id="p-code"><img src="https://aurenox-global.github.io/suitai/img/editor_de_codigo.png" alt="Editor de código" loading="lazy"><div class="cap"><i>●</i><span data-i18n="cap_code">terminal integrada + copiloto IA que entiende tu contexto</span></div></div>
-        <div class="panel" id="p-img"><img src="https://aurenox-global.github.io/suitai/img/generacion_imagen.png" alt="Generación de imágenes" loading="lazy"><div class="cap"><i>●</i><span data-i18n="cap_img">generación de imágenes offline con control total de parámetros</span></div></div>
-        <div class="panel split" id="p-asist">
-          <img src="https://aurenox-global.github.io/suitai/img/chat_tutorial.png" alt="Asistente interactivo SuitAI" loading="lazy">
-          <div class="chatbox" id="demoChat">
-            <div class="c-chips">
-              <span class="hint" data-i18n="chat_hint">Selecciona una de las opciones ↑</span>
-              <button class="c-chip" data-q="q1" data-i18n="faq_q1">¿Qué es SuitAI Pro?</button>
-              <button class="c-chip" data-q="q2" data-i18n="faq_q2">¿Necesito internet para usarlo?</button>
-              <button class="c-chip" data-q="q3" data-i18n="faq_q3">¿Tiene costos mensuales?</button>
-              <button class="c-chip" data-q="q4" data-i18n="faq_q4">¿En qué sistemas operativos funciona?</button>
-            </div>
-            <div class="c-msgs"></div>
-            <div class="c-foot"><input class="c-input" data-i18n-ph="chat_ph" placeholder="Escribe una pregunta… (demo)" aria-label="Pregunta"><button class="c-send" aria-label="Enviar">➤</button></div>
+    <span class="label"><i>08 ·</i><span data-i18n="cl_label">// 07 · Novedades</span></span>
+    <h2 data-i18n="cl_title">Historial de Versiones</h2>
+    <p class="sub"><span data-i18n="cl_sub">Todo lo nuevo que hemos construido para ti.</span> · <b>PC v2.3.6 / Android v2.10.54</b></p>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i>suitai@local — changelog</div>
+      <div class="term-body">
+        <div class="tl">
+          <div class="v">PC v2.3.6<br>ANDROID v2.10.54<span data-i18n="cl_badge_actual">● ACTUAL</span></div>
+          <div>
+            <h3 data-i18n="cl_actual">Versión Actual</h3>
+            <ul>
+              <li data-i18n="cl_i1">Integración nativa de servidor con APIs.</li>
+              <li data-i18n="cl_i2">Integración de ROLES para diversas tareas.</li>
+              <li data-i18n="cl_i3">Modelos soportados: GLM-4.7-FLASH y otros modificados.</li>
+              <li data-i18n="cl_i4">Depuración de rendimiento en la UI del editor.</li>
+              <li data-i18n="cl_i5">Soporte multiplataforma total (Win/Mac/Linux/Android).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="v">v2.0<span data-i18n="cl_date2">OCT 2025</span></div>
+          <div>
+            <h3 data-i18n="cl_v2">Versión 2.0</h3>
+            <ul>
+              <li data-i18n="cl_i6">Interfaz RAG optimizada para grandes documentos.</li>
+              <li data-i18n="cl_i7">Editor de código profesional incorporado.</li>
+              <li data-i18n="cl_i8">Aumento de la velocidad de inferencia en un 40%.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="v">v1.0<span data-i18n="cl_date1">JUL 2025</span></div>
+          <div>
+            <h3 data-i18n="cl_v1">Versión 1.0</h3>
+            <ul>
+              <li data-i18n="cl_i9">Lanzamiento inicial de SuitAI. Chat offline y privacidad 100% local asegurada.</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -767,118 +734,32 @@ footer{border-top:1px solid var(--line);background:#040806;color:#8ea79a;padding
   </div>
 </section>
 
-<!-- DESCARGAS -->
-<section class="download" id="download">
+<section class="final">
   <div class="wrap">
-    <div class="shead" style="margin-inline:auto;text-align:center;max-width:820px">
-      <span class="slabel" style="justify-content:center" data-i18n="dl_label">// 06 · Descargas</span>
-      <h2 class="lm rv"><span class="lm-i" data-i18n="dl_title">Únete a la Revolución de la IA Privada</span></h2>
-      <p class="ssub rv" style="margin-inline:auto" data-i18n="dl_sub">Descarga SuitAI ahora y experimenta el futuro de la inteligencia artificial personal. Sin suscripciones, sin límites, sin compromisos.</p>
-    </div>
-    <div class="dl-grid">
-      <div class="dl-card feat rv" id="dl-windows">
-        <span class="tag" data-i18n="dl_tag">RECOMENDADO</span>
-        <div class="os-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.4 10.4 4.3v7.2H3zM11.5 4.2 21 3v8.5h-9.5zM3 12.6h7.4v7.1L3 18.6zM11.5 12.6H21V21l-9.5-1.3z"/></svg></div>
-        <h3>SuitAI Windows</h3><span class="ver">v2.3.6 · 64-bit</span>
-        <p class="meta" data-i18n="dl_meta_win">Windows 10/11 · Instalador .exe · GPU opcional</p>
-        <a class="btn btn-acc btn-sm dl-btn" href="https://mega.nz/folder/EGhjHQqB#VkMG3VwtbTxa5sHmK-pcHg" target="_blank" rel="noopener" data-i18n="nav_cta">Descargar</a>
-      </div>
-      <div class="dl-card rv" id="dl-mac">
-        <div class="os-ic">⌘</div>
-        <h3>SuitAI Mac</h3><span class="ver">v2.3.6 · Universal</span>
-        <p class="meta">macOS · Apple Silicon &amp; Intel</p>
-        <a class="btn btn-line btn-sm dl-btn" href="https://mega.nz/folder/5TIV2RTI#HJfCpLakG-znxXHwo-WI3Q" target="_blank" rel="noopener" data-i18n="nav_cta">Descargar</a>
-      </div>
-      <div class="dl-card rv" id="dl-linux">
-        <div class="os-ic">&gt;_</div>
-        <h3>SuitAI Linux</h3><span class="ver">v2.3.6</span>
-        <p class="meta">AppImage · .deb · .rpm</p>
-        <a class="btn btn-line btn-sm dl-btn" href="https://mega.nz/folder/da4zxToY#j6lrbLsvyOgCMdcSIrBn8g" target="_blank" rel="noopener" data-i18n="nav_cta">Descargar</a>
-      </div>
-      <div class="dl-card rv" id="dl-android">
-        <div class="os-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 15a8 8 0 0 1 16 0v3H4z"/><circle cx="9.5" cy="14" r="1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="14" r="1" fill="currentColor" stroke="none"/><path d="m7.5 5.5 1.8 2.4M16.5 5.5l-1.8 2.4"/></svg></div>
-        <h3>SuitAI Android</h3><span class="ver">v2.10.53</span>
-        <p class="meta" data-i18n="dl_meta_and">Android 10+ · APK directo</p>
-        <a class="btn btn-line btn-sm dl-btn" href="https://mega.nz/folder/VGghDRQS#6vK_lBZLT7GhSbcFGopZjw" target="_blank" rel="noopener" data-i18n="nav_cta">Descargar</a>
-      </div>
-    </div>
-    <div class="dl-badges rv">
-      <span><i>✓</i><em data-i18n="badge1">Sin suscripciones</em></span>
-      <span><i>✓</i><em data-i18n="badge2">Totalmente gratis</em></span>
-      <span><i>✓</i><em data-i18n="badge3">Actualizaciones gratuitas</em></span>
-      <span><i>✓</i><em data-i18n="badge4">Descarga oficial vía MEGA</em></span>
+    <span class="label"><i>09 ·</i><span data-i18n="final_label">// 09 · Empieza hoy</span></span>
+    <h2><span data-i18n="final_t1">Desconecta la nube.</span><br><em data-i18n="final_t2">Enciende SuitAI.</em></h2>
+    <p data-i18n="final_p">Sin suscripciones. Sin límites. Sin compromisos. Tu hardware, tus modelos, tus datos.</p>
+    <div class="cta-row">
+      <a class="btn btn-acc" href="https://mega.nz/folder/EGhjHQqB#VkMG3VwtbTxa5sHmK-pcHg" target="_blank" rel="noopener" data-i18n="hero_cta_win">Descargar para Windows</a>
+      <a class="btn btn-ghost" href="https://mega.nz/folder/VGghDRQS#6vK_lBZLT7GhSbcFGopZjw" target="_blank" rel="noopener" data-i18n="hero_cta_android">Descargar Android</a>
     </div>
   </div>
 </section>
-
-<!-- NOVEDADES -->
-<section class="changelog" id="novedades">
-  <div class="wrap">
-    <div class="shead">
-      <span class="slabel" data-i18n="cl_label">// 07 · Novedades</span>
-      <h2 class="lm rv"><span class="lm-i" data-i18n="cl_title">Historial de Versiones</span></h2>
-      <p class="ssub rv"><span data-i18n="cl_sub">Todo lo nuevo que hemos construido para ti.</span> · <b class="mono" style="color:var(--acc)">PC v2.3.6 / Android v2.10.53</b></p>
-    </div>
-    <div class="tl-line">
-      <div class="cl-item rv">
-        <div class="cl-head"><h3 data-i18n="cl_actual">Versión Actual</h3><span class="v">PC v2.3.6 / ANDROID v2.10.53</span><span class="date" data-i18n="cl_badge_actual">● ACTUAL</span></div>
-        <ul>
-          <li data-i18n="cl_i1">Integración nativa de servidor con APIs.</li>
-          <li data-i18n="cl_i2">Integración de ROLES para diversas tareas.</li>
-          <li data-i18n="cl_i3">Modelos soportados: GLM-4.7-FLASH y otros modificados.</li>
-          <li data-i18n="cl_i4">Depuración de rendimiento en la UI del editor.</li>
-          <li data-i18n="cl_i5">Soporte multiplataforma total (Win/Mac/Linux/Android).</li>
-        </ul>
-      </div>
-      <div class="cl-item old rv">
-        <div class="cl-head"><h3 data-i18n="cl_v2">Versión 2.0</h3><span class="v">v2.0</span><span class="date" data-i18n="cl_date2">OCT 2025</span></div>
-        <ul>
-          <li data-i18n="cl_i6">Interfaz RAG optimizada para grandes documentos.</li>
-          <li data-i18n="cl_i7">Editor de código profesional incorporado.</li>
-          <li data-i18n="cl_i8">Aumento de la velocidad de inferencia en un 40%.</li>
-        </ul>
-      </div>
-      <div class="cl-item old rv">
-        <div class="cl-head"><h3 data-i18n="cl_v1">Versión 1.0</h3><span class="v">v1.0</span><span class="date" data-i18n="cl_date1">JUL 2025</span></div>
-        <ul><li data-i18n="cl_i9">Lanzamiento inicial de SuitAI. Chat offline y privacidad 100% local asegurada.</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
-</main>
 
 <footer>
   <div class="wrap ft">
-    <a class="logo" href="#top"><span class="logo-mark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h16"/></svg></span>Suit<b>AI</b>&nbsp;Pro</a>
-    <div class="ft-links">
-      <a href="#features" data-i18n="nav_features">Características</a>
-      <a href="#comparison" data-i18n="nav_compare">Comparativa</a>
-      <a href="#android" data-i18n="nav_android">Android</a>
-      <a href="#download" data-i18n="nav_download">Descargas</a>
-      <a href="#novedades" data-i18n="nav_news">Novedades</a>
+    <a class="logo" href="#top"><span class="logo-mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h16"/></svg></span>Suit<b>AI</b>&nbsp;Pro</a>
+    <div class="links">
+      <a href="#features" data-i18n="nav_features">Características</a><a href="#comparison" data-i18n="nav_compare">Comparativa</a><a href="#android" data-i18n="nav_android">Android</a><a href="#download" data-i18n="nav_download">Descargas</a><a href="#novedades" data-i18n="nav_news">Novedades</a>
     </div>
-    <div class="ft-copy" data-i18n="ft_copy">© 2024 SuitAI. La revolución de la IA privada y local. · 0 bytes enviados a la nube_</div>
+    <div class="copy" data-i18n="ft_copy">© 2024 SuitAI. La revolución de la IA privada y local. · 0 bytes enviados a la nube_</div>
   </div>
 </footer>
 
-<button class="fab" id="fabBtn" aria-label="Asistente SuitAI">
-  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4m-6 1v2m12-2v2"/><circle cx="9.5" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="13" r="1.1" fill="currentColor" stroke="none"/></svg>
-</button>
-<div class="fab-panel" id="fabPanel" role="dialog" aria-label="Asistente SuitAI">
-  <div class="fab-head">
-    <div class="bot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4"/><circle cx="9.5" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="13" r="1.1" fill="currentColor" stroke="none"/></svg></div>
-    <div><b data-i18n="fab_title">SuitAI Asistente</b><span data-i18n="fab_status">● EN LÍNEA · PROCESAMIENTO LOCAL</span></div>
-  </div>
-  <div class="chatbox" id="fabChat">
-    <div class="c-msgs"></div>
-    <div class="c-chips">
-      <button class="c-chip" data-q="q1" data-i18n="faq_q1">¿Qué es SuitAI Pro?</button>
-      <button class="c-chip" data-q="q2" data-i18n="faq_q2">¿Necesito internet para usarlo?</button>
-      <button class="c-chip" data-q="q3" data-i18n="faq_q3">¿Tiene costos mensuales?</button>
-      <button class="c-chip" data-q="q4" data-i18n="faq_q4">¿En qué sistemas operativos funciona?</button>
-    </div>
-    <div class="c-foot"><input class="c-input" data-i18n-ph="chat_ph" placeholder="Escribe una pregunta… (demo)" aria-label="Pregunta"><button class="c-send" aria-label="Enviar">➤</button></div>
-  </div>
+<div class="sticky">
+  <span class="lbl" data-i18n="sticky_lbl">SuitAI Pro · 0 bytes a la nube</span>
+  <a class="btn btn-acc" href="https://mega.nz/folder/EGhjHQqB#VkMG3VwtbTxa5sHmK-pcHg" target="_blank" rel="noopener">Windows v2.3.6 ↓</a>
+  <a class="btn btn-ghost" href="https://mega.nz/folder/VGghDRQS#6vK_lBZLT7GhSbcFGopZjw" target="_blank" rel="noopener">Android</a>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -889,7 +770,6 @@ footer{border-top:1px solid var(--line);background:#040806;color:#8ea79a;padding
 var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function $(s,c){return (c||document).querySelector(s)}
 function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))}
-function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
 
 /* ===== enlaces de descarga oficiales (sitio original) ===== */
 var DL={
@@ -911,6 +791,7 @@ var heroOS=detectOS();
 
 var currentLang='es';
 try{ currentLang = localStorage.getItem('suitai-lang') || 'es'; }catch(e){}
+if(!window.matchMedia) window.matchMedia=function(){return{matches:false}};
 
 var LANG_META={
   es:{flag:'🇪🇸',name:'Español'}, en:{flag:'🇺🇸',name:'English'}, de:{flag:'🇩🇪',name:'Deutsch'},
@@ -960,7 +841,7 @@ es:{
  priv_s1:"bytes · Datos enviados",priv_s2:"Procesamiento local",priv_s3:"Uso sin límites",
  priv_quote:"“Creemos en un futuro donde la inteligencia artificial no comprometa la privacidad humana. SuitAI Pro nació de la necesidad de democratizar el acceso a modelos de lenguaje avanzados, devolviendo el control total al usuario.”",
  priv_role:"Visionary & Founder",
- and_label:"// 04 · Android",and_title:"Ahora disponible en Android",and_subb:"SuitAI Pro v2.10.53 en tu Android.",
+ and_label:"// 04 · Android",and_title:"Ahora disponible en Android",and_subb:"SuitAI Pro v2.10.54 en tu Android.",
  and_sub:"Toda la potencia de la inteligencia artificial privada ahora cabe en tu bolsillo. Sin conexión, sin límites, directamente en tu smartphone.",
  af1_t:"Chat IA Offline",af1_d:"Conversaciones inteligentes sin necesitar ningún dato de internet.",
  af2_t:"Análisis de PDFs",af2_d:"Lee y analiza documentos desde tu móvil con privacidad total.",
@@ -1044,7 +925,7 @@ en:{
  priv_s1:"bytes · Data sent",priv_s2:"Local processing",priv_s3:"Unlimited use",
  priv_quote:"“We believe in a future where artificial intelligence does not compromise human privacy. SuitAI Pro was born from the need to democratize access to advanced language models, giving full control back to the user.”",
  priv_role:"Visionary & Founder",
- and_label:"// 04 · Android",and_title:"Now available on Android",and_subb:"SuitAI Pro v2.10.53 on your Android.",
+ and_label:"// 04 · Android",and_title:"Now available on Android",and_subb:"SuitAI Pro v2.10.54 on your Android.",
  and_sub:"All the power of private artificial intelligence now fits in your pocket. No connection, no limits, right on your smartphone.",
  af1_t:"Offline AI Chat",af1_d:"Smart conversations without needing any internet data.",
  af2_t:"PDF Analysis",af2_d:"Read and analyze documents from your phone with total privacy.",
@@ -1128,7 +1009,7 @@ de:{
  priv_s1:"Bytes · Gesendete Daten",priv_s2:"Lokale Verarbeitung",priv_s3:"Unbegrenzte Nutzung",
  priv_quote:"„Wir glauben an eine Zukunft, in der künstliche Intelligenz die Privatsphäre des Menschen nicht kompromittiert. SuitAI Pro entstand aus der Notwendigkeit, den Zugang zu fortschrittlichen Sprachmodellen zu demokratisieren und dem Nutzer die volle Kontrolle zurückzugeben.“",
  priv_role:"Visionär & Gründer",
- and_label:"// 04 · Android",and_title:"Jetzt für Android verfügbar",and_subb:"SuitAI Pro v2.10.53 auf deinem Android.",
+ and_label:"// 04 · Android",and_title:"Jetzt für Android verfügbar",and_subb:"SuitAI Pro v2.10.54 auf deinem Android.",
  and_sub:"Die ganze Kraft privater künstlicher Intelligenz passt jetzt in deine Tasche. Ohne Verbindung, ohne Limits, direkt auf deinem Smartphone.",
  af1_t:"Offline-KI-Chat",af1_d:"Intelligente Gespräche ganz ohne Internetdaten.",
  af2_t:"PDF-Analyse",af2_d:"Lies und analysiere Dokumente vom Handy – mit totaler Privatsphäre.",
@@ -1212,7 +1093,7 @@ pl:{
  priv_s1:"bajtów · Dane wysłane",priv_s2:"Przetwarzanie lokalne",priv_s3:"Użycie bez limitów",
  priv_quote:"„Wierzymy w przyszłość, w której sztuczna inteligencja nie narusza prywatności człowieka. SuitAI Pro narodziło się z potrzeby demokratyzacji dostępu do zaawansowanych modeli językowych, oddając użytkownikowi pełną kontrolę.”",
  priv_role:"Wizjoner i założyciel",
- and_label:"// 04 · Android",and_title:"Teraz dostępny na Androida",and_subb:"SuitAI Pro v2.10.53 na Twoim Androidzie.",
+ and_label:"// 04 · Android",and_title:"Teraz dostępny na Androida",and_subb:"SuitAI Pro v2.10.54 na Twoim Androidzie.",
  and_sub:"Cała moc prywatnej sztucznej inteligencji mieści się teraz w Twojej kieszeni. Bez połączenia, bez limitów, prosto na smartfonie.",
  af1_t:"Czat AI offline",af1_d:"Inteligentne rozmowy bez żadnych danych z internetu.",
  af2_t:"Analiza PDF",af2_d:"Czytaj i analizuj dokumenty z telefonu z pełną prywatnością.",
@@ -1296,7 +1177,7 @@ fr:{
  priv_s1:"octets · Données envoyées",priv_s2:"Traitement local",priv_s3:"Utilisation illimitée",
  priv_quote:"« Nous croyons en un avenir où l'intelligence artificielle ne compromet pas la vie privée humaine. SuitAI Pro est né du besoin de démocratiser l'accès aux modèles de langage avancés, en rendant le contrôle total à l'utilisateur. »",
  priv_role:"Visionnaire & Fondateur",
- and_label:"// 04 · Android",and_title:"Maintenant disponible sur Android",and_subb:"SuitAI Pro v2.10.53 sur votre Android.",
+ and_label:"// 04 · Android",and_title:"Maintenant disponible sur Android",and_subb:"SuitAI Pro v2.10.54 sur votre Android.",
  and_sub:"Toute la puissance de l'IA privée tient maintenant dans votre poche. Sans connexion, sans limites, directement sur votre smartphone.",
  af1_t:"Chat IA hors ligne",af1_d:"Conversations intelligentes sans aucune donnée internet.",
  af2_t:"Analyse de PDF",af2_d:"Lisez et analysez des documents depuis votre mobile en toute confidentialité.",
@@ -1340,13 +1221,6 @@ fr:{
 }
 };
 
-var TERM={
- es:["> Cargando kernel SuitAI Pro...","> Iniciando entorno RAG offline... ","> Conectando instancia Ollama local...","> Modelo Llama-3 cargado (8192 ctx) en VRAM","> sys.auth: usuario master verificado","> Analizando prompt: \"Generar estructura backend\"",">>> Procesando modelo sin depender de la nube... "],
- en:["> Loading SuitAI Pro kernel...","> Booting offline RAG environment... ","> Connecting local Ollama instance...","> Llama-3 model loaded (8192 ctx) in VRAM","> sys.auth: master user verified","> Analyzing prompt: \"Generate backend structure\"",">>> Processing model without relying on the cloud... "],
- de:["> Lade SuitAI Pro Kernel...","> Starte Offline-RAG-Umgebung... ","> Verbinde lokale Ollama-Instanz...","> Llama-3-Modell geladen (8192 ctx) im VRAM","> sys.auth: Master-Benutzer verifiziert","> Analysiere Prompt: \"Backend-Struktur generieren\"",">>> Verarbeite Modell ohne Cloud-Abhängigkeit... "],
- pl:["> Ładowanie kernela SuitAI Pro...","> Uruchamianie środowiska RAG offline... ","> Łączenie z lokalną instancją Ollama...","> Model Llama-3 wczytany (8192 ctx) w VRAM","> sys.auth: użytkownik master zweryfikowany","> Analiza promptu: \"Wygeneruj strukturę backendu\"",">>> Przetwarzanie modelu bez zależności od chmury... "],
- fr:["> Chargement du kernel SuitAI Pro...","> Démarrage de l'environnement RAG offline... ","> Connexion à l'instance Ollama locale...","> Modèle Llama-3 chargé (8192 ctx) en VRAM","> sys.auth : utilisateur master vérifié","> Analyse du prompt : « Générer une structure backend »",">>> Traitement du modèle sans dépendre du cloud... "]
-};
 var MQW={
  es:["Chat Local","RAG Offline","Ollama","Visión","OCR","TTS","Roleplay","DevOps","Multimodal","Modelos Custom","Cross-Platform","Privacidad Total"],
  en:["Local Chat","Offline RAG","Ollama","Vision","OCR","TTS","Roleplay","DevOps","Multimodal","Custom Models","Cross-Platform","Total Privacy"],
@@ -1354,13 +1228,54 @@ var MQW={
  pl:["Czat lokalny","RAG offline","Ollama","Wizja","OCR","TTS","Roleplay","DevOps","Multimodal","Własne modele","Cross-platform","Pełna prywatność"],
  fr:["Chat local","RAG offline","Ollama","Vision","OCR","TTS","Roleplay","DevOps","Multimodal","Modèles custom","Cross-platform","Confidentialité totale"]
 };
-var TKI={
- es:["▲ SISTEMA LOCAL ACTIVO","0 BYTES ENVIADOS A LA NUBE","OLLAMA: CONECTADO","MODELO LLAMA-3 · 8192 CTX","PRIVACIDAD 100%","SIN SUSCRIPCIONES","PC V2.3.6 / ANDROID V2.10.53 DISPONIBLE"],
- en:["▲ LOCAL SYSTEM ACTIVE","0 BYTES SENT TO THE CLOUD","OLLAMA: CONNECTED","MODEL LLAMA-3 · 8192 CTX","PRIVACY 100%","NO SUBSCRIPTIONS","PC V2.3.6 / ANDROID V2.10.53 AVAILABLE"],
- de:["▲ LOKALES SYSTEM AKTIV","0 BYTES AN DIE CLOUD GESENDET","OLLAMA: VERBUNDEN","MODELL LLAMA-3 · 8192 CTX","PRIVATSPHÄRE 100%","KEINE ABOS","PC V2.3.6 / ANDROID V2.10.53 VERFÜGBAR"],
- pl:["▲ SYSTEM LOKALNY AKTYWNY","0 BAJTÓW WYSŁANYCH DO CHMURY","OLLAMA: POŁĄCZONY","MODEL LLAMA-3 · 8192 CTX","PRYWATNOŚĆ 100%","BEZ SUBSKRYPCJI","PC V2.3.6 / ANDROID V2.10.53 DOSTĘPNY"],
- fr:["▲ SYSTÈME LOCAL ACTIF","0 OCTET ENVOYÉ AU CLOUD","OLLAMA : CONNECTÉ","MODÈLE LLAMA-3 · 8192 CTX","CONFIDENTIALITÉ 100%","SANS ABONNEMENT","PC V2.3.6 / ANDROID V2.10.53 DISPONIBLE"]
+
+/* ===== claves nuevas (solo las que no existían) ===== */
+var NEWK={
+es:{
+ feat_title_a:"Todo el poder.",feat_title_b:"Ninguna fuga.",hero_local:"100% local",
+ and_scroll:"Desliza para ver las 6 capacidades",
+ faq_label:"// 07 · Preguntas frecuentes",faq_title_a:"Antes de",faq_title_b:"descargar",
+ final_label:"// 09 · Empieza hoy",final_t1:"Desconecta la nube.",final_t2:"Enciende SuitAI.",
+ final_p:"Sin suscripciones. Sin límites. Sin compromisos. Tu hardware, tus modelos, tus datos.",
+ sticky_lbl:"SuitAI Pro · 0 bytes a la nube"
+},
+en:{
+ feat_title_a:"All the power.",feat_title_b:"No leaks.",hero_local:"100% local",
+ and_scroll:"Swipe to see the 6 capabilities",
+ faq_label:"// 07 · Frequently asked questions",faq_title_a:"Before",faq_title_b:"downloading",
+ final_label:"// 09 · Start today",final_t1:"Disconnect the cloud.",final_t2:"Turn on SuitAI.",
+ final_p:"No subscriptions. No limits. No compromises. Your hardware, your models, your data.",
+ sticky_lbl:"SuitAI Pro · 0 bytes to the cloud"
+},
+de:{
+ feat_title_a:"Alle Macht.",feat_title_b:"Keine Lecks.",hero_local:"100% lokal",
+ and_scroll:"Wische, um die 6 Fähigkeiten zu sehen",
+ faq_label:"// 07 · Häufige Fragen",faq_title_a:"Vor dem",faq_title_b:"Download",
+ final_label:"// 09 · Jetzt starten",final_t1:"Trenne die Cloud.",final_t2:"Starte SuitAI.",
+ final_p:"Keine Abos. Keine Limits. Keine Kompromisse. Deine Hardware, deine Modelle, deine Daten.",
+ sticky_lbl:"SuitAI Pro · 0 Bytes an die Cloud"
+},
+pl:{
+ feat_title_a:"Cała moc.",feat_title_b:"Żadnych wycieków.",hero_local:"100% lokalnie",
+ and_scroll:"Przesuń, aby zobaczyć 6 możliwości",
+ faq_label:"// 07 · Najczęstsze pytania",faq_title_a:"Zanim",faq_title_b:"pobierzesz",
+ final_label:"// 09 · Zacznij dziś",final_t1:"Odłącz chmurę.",final_t2:"Włącz SuitAI.",
+ final_p:"Bez subskrypcji. Bez limitów. Bez kompromisów. Twój sprzęt, Twoje modele, Twoje dane.",
+ sticky_lbl:"SuitAI Pro · 0 bajtów do chmury"
+},
+fr:{
+ feat_title_a:"Toute la puissance.",feat_title_b:"Aucune fuite.",hero_local:"100% local",
+ and_scroll:"Faites défiler pour voir les 6 capacités",
+ faq_label:"// 07 · Questions fréquentes",faq_title_a:"Avant de",faq_title_b:"télécharger",
+ final_label:"// 09 · Commencez aujourd'hui",final_t1:"Déconnectez le cloud.",final_t2:"Allumez SuitAI.",
+ final_p:"Sans abonnement. Sans limites. Sans compromis. Votre matériel, vos modèles, vos données.",
+ sticky_lbl:"SuitAI Pro · 0 octet au cloud"
+}
 };
+Object.keys(NEWK).forEach(function(l){
+  if(!I18N[l]) return;
+  Object.keys(NEWK[l]).forEach(function(k){ if(!(k in I18N[l])) I18N[l][k]=NEWK[l][k]; });
+});
 
 function t(k){ var d=I18N[currentLang]; return (d&&d[k]) || I18N.es[k] || k; }
 
@@ -1371,14 +1286,10 @@ function toast(msg){
   clearTimeout(toastT); toastT=setTimeout(function(){el.classList.remove('on')},2800);
 }
 
-/* ticker / marquee */
-function buildTicker(){
-  var html='<span>'+TKI[currentLang].map(function(x){return x+'<em>◇</em>'}).join('')+'</span>';
-  $('#tkTrack').innerHTML=html+html;
-}
+/* tira de palabras clave */
 function buildMarquee(){
-  var html='<span>'+MQW[currentLang].map(function(x){return x+'<em>✦</em>'}).join('')+'</span>';
-  $('#mqTrack').innerHTML=html+html;
+  var el=$('#tkTrack'); if(!el) return;
+  el.innerHTML=MQW[currentLang].slice(0,8).map(function(x){return '<span>'+x+'</span>'}).join('');
 }
 
 /* contadores */
@@ -1406,126 +1317,19 @@ var cio=new IntersectionObserver(function(es){
       if(p<1) requestAnimationFrame(step);
     })(t0);
   });
-},{threshold:.5});
+},{threshold:.4});
 $$('.count').forEach(function(el){cio.observe(el)});
-
-/* terminal */
-var termRun=0;
-async function runTerm(){
-  var my=++termRun;
-  var body=$('#termBody'); body.innerHTML='';
-  $('#assistCard').classList.remove('show');
-  var lines=TERM[currentLang];
-  if(RM){
-    lines.forEach(function(txt,i){
-      var d=document.createElement('div');
-      d.className='tl'+(i===4?' dim':'')+(i===6?' acc':'');
-      d.textContent=txt;
-      if(i===1) d.insertAdjacentHTML('beforeend','<span class="ok">[OK]</span>');
-      if(i===6) d.insertAdjacentHTML('beforeend','<span class="cur">▊</span>');
-      body.appendChild(d);
-    });
-    $('#assistCard').classList.add('show'); return;
-  }
-  await sleep(500);
-  for(var i=0;i<lines.length;i++){
-    if(my!==termRun) return;
-    var d=document.createElement('div');
-    d.className='tl'+(i===4?' dim':'')+(i===6?' acc':'');
-    var s=document.createElement('span'); d.appendChild(s); body.appendChild(d);
-    var txt=lines[i];
-    for(var c=0;c<txt.length;c++){
-      if(my!==termRun) return;
-      s.textContent+=txt[c];
-      await sleep(12+Math.random()*20);
-    }
-    if(i===1){ await sleep(320); if(my!==termRun) return; d.insertAdjacentHTML('beforeend','<span class="ok">[OK]</span>'); }
-    if(i===6){ d.insertAdjacentHTML('beforeend','<span class="cur">▊</span>'); }
-    await sleep(200);
-  }
-  await sleep(450);
-  if(my===termRun) $('#assistCard').classList.add('show');
-}
-
-/* chats */
-function bindChat(box){
-  var msgs=$('.c-msgs',box);
-  function addInstant(who,text){
-    var d=document.createElement('div'); d.className='msg '+who; d.textContent=text;
-    msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight; return d;
-  }
-  function addTyped(text,cb){
-    var d=document.createElement('div'); d.className='msg bot'; msgs.appendChild(d);
-    if(RM){ d.textContent=text; msgs.scrollTop=msgs.scrollHeight; if(cb)cb(); return; }
-    var i=0, tid=setInterval(function(){
-      i+=2; d.textContent=text.slice(0,i); msgs.scrollTop=msgs.scrollHeight;
-      if(i>=text.length){ clearInterval(tid); if(cb)cb(); }
-    },16);
-  }
-  function ask(key){
-    var n=key.slice(1);
-    addInstant('user',t('faq_q'+n));
-    setTimeout(function(){ addTyped(t('faq_a'+n)); },350);
-  }
-  $$('.c-chip',box).forEach(function(c){ c.addEventListener('click',function(){ask(c.dataset.q)}); });
-  var input=$('.c-input',box), sendBtn=$('.c-send',box);
-  function freeSend(){
-    var v=input?input.value.trim():''; if(!v) return;
-    input.value='';
-    addInstant('user',v);
-    setTimeout(function(){ addTyped(t('chat_fallback')); },350);
-  }
-  if(sendBtn) sendBtn.addEventListener('click',freeSend);
-  if(input) input.addEventListener('keydown',function(e){ if(e.key==='Enter') freeSend(); });
-  return {addInstant:addInstant,addTyped:addTyped,clear:function(){msgs.innerHTML=''}};
-}
-var demoCtl=bindChat($('#demoChat'));
-var fabCtl=bindChat($('#fabChat'));
-var fabOpen=false;
-function resetChats(){
-  demoCtl.clear(); demoCtl.addInstant('bot',t('chat_demo_hello'));
-  fabCtl.clear(); $('#fabChat').dataset.greeted='';
-  if(fabOpen){ $('#fabChat').dataset.greeted='1'; fabCtl.addInstant('bot',t('chat_greeting')); }
-}
-$('#fabBtn').addEventListener('click',function(){
-  fabOpen=!fabOpen;
-  $('#fabPanel').classList.toggle('open',fabOpen);
-  if(fabOpen && $('#fabChat').dataset.greeted!=='1'){
-    $('#fabChat').dataset.greeted='1';
-    fabCtl.addTyped(t('chat_greeting'));
-  }
-});
-
-/* carrusel teléfono (fotos originales) */
-var phoneImgs=$$('#phoneFrame img'), phoneDotsBox=$('#phoneDots'), phoneCap=$('#phoneCap');
-var phoneIdx=0, phonePaused=false;
-phoneImgs.forEach(function(im,i){
-  var b=document.createElement('button');
-  b.setAttribute('aria-label','Foto '+(i+1));
-  if(i===0) b.className='on';
-  b.addEventListener('click',function(){ setPhoto(i); });
-  phoneDotsBox.appendChild(b);
-});
-function setPhoto(i){
-  phoneIdx=i;
-  phoneImgs.forEach(function(im,j){ im.classList.toggle('on',j===i); });
-  $$('#phoneDots button').forEach(function(b,j){ b.classList.toggle('on',j===i); });
-  phoneCap.textContent=t('af'+(i+1)+'_t');
-}
-if(!RM){ setInterval(function(){ if(!phonePaused && !document.hidden) setPhoto((phoneIdx+1)%phoneImgs.length); },4200); }
-var phoneWrapEl=$('#phoneWrap');
-phoneWrapEl.addEventListener('mouseenter',function(){phonePaused=true});
-phoneWrapEl.addEventListener('mouseleave',function(){phonePaused=false});
 
 /* hero CTA según SO detectado */
 function updateHeroDl(){
-  $('#heroDl').href=DL[heroOS];
-  $('#heroDlLabel').textContent=t('hero_dl_for').replace('{os}',OS_NAME[heroOS]);
+  var a=$('#heroDl'); if(a) a.href=DL[heroOS];
+  var l=$('#heroDlLabel'); if(l) l.textContent=t('hero_dl_for').replace('{os}',OS_NAME[heroOS]);
 }
 
 /* scramble */
 function scramble(el,txt){
-  if(RM||!el){ if(el) el.textContent=txt; return; }
+  if(!el) return;
+  if(RM){ el.textContent=txt; return; }
   var chars='!<>-_\\/[]{}=+*^?#01▓', frame=0;
   (function tick(){
     frame++;
@@ -1546,16 +1350,22 @@ function applyLang(code){
   currentLang=code;
   try{ localStorage.setItem('suitai-lang',code); }catch(e){}
   document.documentElement.lang=code;
-  $$('[data-i18n]').forEach(function(el){ el.textContent=t(el.dataset.i18n); });
+  $$('[data-i18n]').forEach(function(el){
+    var val=t(el.dataset.i18n);
+    if(el.parentElement && el.parentElement.classList.contains('label')){
+      val=val.replace(/^\/\/\s*\d+\s*·\s*/,'');
+    }
+    el.textContent=val;
+  });
   $$('[data-i18n-html]').forEach(function(el){ el.innerHTML=t(el.getAttribute('data-i18n-html')); });
   $$('[data-i18n-ph]').forEach(function(el){ el.placeholder=t(el.getAttribute('data-i18n-ph')); });
   document.title=t('page_title');
-  $('#langFlag').textContent=LANG_META[code].flag;
+  var lf=$('#langFlag'); if(lf) lf.textContent=LANG_META[code].flag;
   $$('.lang-menu button').forEach(function(b){ b.classList.toggle('sel',b.dataset.lang===code); });
-  buildTicker(); buildMarquee(); refreshCounts(); resetChats(); updateHeroDl(); runTerm();
-  phoneCap.textContent=t('af'+(phoneIdx+1)+'_t');
-  scramble($('#h1a'),t('hero_h1a'));
-  setTimeout(function(){ scramble($('#h1b'),t('hero_h1b')); },350);
+  buildMarquee(); refreshCounts(); updateHeroDl();
+  var h1a=$('#h1a'), h1b=$('#h1b');
+  scramble(h1a,t('hero_h1a'));
+  if(h1b) setTimeout(function(){ scramble(h1b,t('hero_h1b').replace(/_$/,'')); },350);
 }
 
 /* tema */
@@ -1589,7 +1399,8 @@ $('#osSelect').addEventListener('change',function(e){
   var v=e.target.value; if(!v) return;
   var map={windows:'dl-windows',mac:'dl-mac',linux:'dl-linux',android:'dl-android'};
   var card=document.getElementById(map[v]);
-  document.getElementById('download').scrollIntoView({behavior:RM?'auto':'smooth'});
+  var dl=document.getElementById('download');
+  if(dl) dl.scrollIntoView({behavior:RM?'auto':'smooth'});
   if(card){ card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash'); }
   e.target.value='';
 });
@@ -1597,8 +1408,7 @@ $('#osSelect').addEventListener('change',function(e){
 /* nav */
 $('#burger').addEventListener('click',function(e){ e.stopPropagation(); $('#nav').classList.toggle('open'); });
 $$('.mnav a').forEach(function(a){ a.addEventListener('click',function(){ $('#nav').classList.remove('open'); }); });
-window.addEventListener('scroll',function(){ $('#nav').classList.toggle('scrolled',window.scrollY>10); },{passive:true});
-window.addEventListener('resize',function(){ if(window.innerWidth>1020) $('#nav').classList.remove('open'); });
+window.addEventListener('resize',function(){ if(window.innerWidth>1060) $('#nav').classList.remove('open'); });
 
 /* reveals */
 var io=new IntersectionObserver(function(es){
@@ -1606,30 +1416,9 @@ var io=new IntersectionObserver(function(es){
 },{threshold:.14});
 $$('.rv').forEach(function(el){ io.observe(el); });
 
-/* tabs showcase */
-var tabBtns=$$('.tab'), panels=$$('.panel'), winTitle=$('#winTitle');
-var titles={'p-chat':'suitai://chat','p-data':'suitai://dataviz','p-docs':'suitai://docs','p-code':'suitai://code','p-img':'suitai://imagen','p-asist':'suitai://asistente'};
-var tabIdx=0, paused=false;
-function setTab(i){
-  tabIdx=i;
-  tabBtns.forEach(function(b,j){
-    b.classList.toggle('active',j===i);
-    b.setAttribute('aria-selected',j===i?'true':'false');
-    if(j===i){ var p=b.querySelector('.prog'); p.style.animation='none'; void p.offsetWidth; p.style.animation=''; }
-  });
-  panels.forEach(function(p){ p.classList.toggle('on',p.id===tabBtns[i].dataset.p); });
-  winTitle.textContent=titles[tabBtns[i].dataset.p];
-}
-tabBtns.forEach(function(b,i){ b.addEventListener('click',function(){ setTab(i); }); });
-var showEl=$('.showcase');
-showEl.addEventListener('mouseenter',function(){paused=true});
-showEl.addEventListener('mouseleave',function(){paused=false});
-if(!RM){ setInterval(function(){ if(!paused && !document.hidden) setTab((tabIdx+1)%tabBtns.length); },6000); }
-
 /* init */
 applyLang(currentLang);
 })();
 </script>
 </body>
 </html>
-

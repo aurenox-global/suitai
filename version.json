@@ -1,7 +1,7 @@
 {
-  "versionCode": 343,
-  "versionName": "2.10.53",
-  "apkUrl": "https://gofile.io/d/NIZ3ssOv",
+  "versionCode": 344,
+  "versionName": "2.10.54",
+  "apkUrl": "https://gofile.io/d/oTtEYbIO",
   "pageUrl": "https://aurenox-global.github.io/suitai/",
-  "notes": "Nuevo: tools de agente en el chat (buscar en internet, leer URLs y archivos, crear/modificar archivos) y busqueda web con el interruptor. Ajustes > Acerca de > Buscar actualizacion."
+  "notes": "Nuevo: las herramientas (buscar en internet, leer URLs y archivos, crear/modificar archivos) se muestran en el chat como tarjetas (nombre, argumentos y resultado) y el modelo las usa de forma proactiva. Rediseno de la web con paleta ColorOS Aqua."
 }
