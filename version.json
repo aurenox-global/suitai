@@ -1,7 +1,7 @@
 {
-  "versionCode": 346,
-  "versionName": "2.10.56",
-  "apkUrl": "https://gofile.io/d/WCXGehpM",
+  "versionCode": 347,
+  "versionName": "2.10.57",
+  "apkUrl": "https://gofile.io/d/UgHY3OrO",
   "pageUrl": "https://aurenox-global.github.io/suitai/",
-  "notes": "Fix release: la inferencia nativa vuelve a funcionar (R8 renombraba el callback onToken). Si tienes 2.10.55, actualiza a esta."
+  "notes": "web.search ahora usa tambien Bing: los resultados traen el dato real (precio, noticias) en vez de solo enlaces. Arregla que tras buscar no pudiera responder con el precio."
 }
