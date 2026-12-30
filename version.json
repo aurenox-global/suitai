@@ -1,7 +1,7 @@
 {
-  "versionCode": 345,
-  "versionName": "2.10.55",
-  "apkUrl": "https://gofile.io/d/dKnOuFHF",
+  "versionCode": 346,
+  "versionName": "2.10.56",
+  "apkUrl": "https://gofile.io/d/WCXGehpM",
   "pageUrl": "https://aurenox-global.github.io/suitai/",
-  "notes": "Nueva build RELEASE firmada con la misma clave (instala encima sin desinstalar): optimizaciones R8, sin debug."
+  "notes": "Fix release: la inferencia nativa vuelve a funcionar (R8 renombraba el callback onToken). Si tienes 2.10.55, actualiza a esta."
 }
